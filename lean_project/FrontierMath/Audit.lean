@@ -4,6 +4,8 @@ import FrontierMath.HaslerA001146
 import FrontierMath.CatchUpGame
 import FrontierMath.FranklUnionClosed
 import FrontierMath.QuantumMUB
+import FrontierMath.ErdosStraus
+import FrontierMath.CernyConjecture
 
 -- Audit of WOWII Conjecture 84 Theorems (Graph Theory)
 #print axioms WowConjecture84.tree_ge_diam_add_one
@@ -55,3 +57,21 @@ import FrontierMath.QuantumMUB
 #print axioms QuantumMUB.mub_family_tensor_product
 #print axioms QuantumMUB.qubit_three_mubs
 #print axioms QuantumMUB.multi_qubit_three_mubs_exist
+
+-- Audit of Erdős–Straus Conjecture Theorems (Additive Number Theory)
+#print axioms ErdosStraus.erdos_straus_mul
+#print axioms ErdosStraus.erdos_straus_even
+#print axioms ErdosStraus.erdos_straus_mod4_eq3
+#print axioms ErdosStraus.erdos_straus_mod3_eq2
+#print axioms ErdosStraus.erdos_straus_mod8_eq5
+#print axioms ErdosStraus.erdos_straus_of_not_mod24_eq1
+#print axioms ErdosStraus.erdos_straus_min_counterexample_prime_mod24
+#print axioms ErdosStraus.erdos_straus_le_100
+
+-- Audit of Černý's Conjecture Theorems (Automata Theory)
+#print axioms CernyConjecture.sync_iff_pair_mergeable
+#print axioms CernyConjecture.cerny_n1_bound
+#print axioms CernyConjecture.cerny_n2_bound
+#print axioms CernyConjecture.cernyResetWord_length
+#print axioms CernyConjecture.cerny_automaton_sync_upper
+#print axioms CernyConjecture.cerny_n3_no_shorter_reset

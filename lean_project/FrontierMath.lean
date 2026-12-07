@@ -7,4 +7,6 @@ import FrontierMath.HaslerA001146
 import FrontierMath.CatchUpGame
 import FrontierMath.FranklUnionClosed
 import FrontierMath.QuantumMUB
+import FrontierMath.ErdosStraus
+import FrontierMath.CernyConjecture
 import FrontierMath.Audit
