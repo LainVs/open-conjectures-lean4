@@ -1,0 +1,18 @@
+# Lean 4 build artifacts
+lean_project/.lake/
+*.olean
+*.ilean
+
+# Cloned external reference repository
+research_targets/formal-conjectures/
+
+# Large intermediate scan dumps
+research_targets/open_conjectures_raw.json
+research_targets/candidates_preview.txt
+research_targets/oeis_and_erdos_shortlist.txt
+research_targets/non_oeis_shortlist.txt
+research_targets/oeis_universal_candidates.txt
+
+# Python cache
+__pycache__/
+*.pyc

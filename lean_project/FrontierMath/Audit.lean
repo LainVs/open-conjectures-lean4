@@ -1,0 +1,8 @@
+import FrontierMath.WowConjecture84Sharpness
+
+#print axioms WowConjecture84.tree_ge_diam_add_one
+#print axioms WowConjecture84.tree_ge_rad_add_one
+#print axioms WowConjecture84.conjecture84_of_minDeg_ge_two
+#print axioms WowConjecture84.conjecture84_of_diam_ge
+#print axioms WowConjecture84.conjecture84_counterexample_necessary_conditions
+#print axioms WowConjecture84.conjecture84_sharp_C4_pendant

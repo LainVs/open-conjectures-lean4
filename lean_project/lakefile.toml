@@ -1,0 +1,10 @@
+name = "FrontierMath"
+version = "0.1.0"
+defaultTargets = ["frontiermath"]
+
+[[lean_lib]]
+name = "FrontierMath"
+
+[[lean_exe]]
+name = "frontiermath"
+root = "Main"

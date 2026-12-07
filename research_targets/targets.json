@@ -1,0 +1,110 @@
+[
+  {
+    "id": "WOWII-84",
+    "domain": "图论 / 极值组合",
+    "source": "Written on the Wall II (DeLaViña, 2004) / formal-conjectures",
+    "file": "FormalConjectures/WrittenOnTheWallII/GraphConjecture84.lean",
+    "statement": "对任意正最小度简单连通图 G，tree(G) >= 2 * rad(G) / δ(G)",
+    "status": "OPEN (自2004年起开放)",
+    "computational_tractability": "极高（可通过有限图枚举、极值构造与半径-直径归约探索）"
+  },
+  {
+    "id": "WOWII-133",
+    "domain": "图论",
+    "source": "Written on the Wall II / formal-conjectures",
+    "file": "FormalConjectures/WrittenOnTheWallII/GraphConjecture133.lean",
+    "statement": "对任意简单连通图 G，path(G) >= rad(G) + l(G)^{cC4(G)}",
+    "status": "OPEN",
+    "computational_tractability": "高（有限图枚举与诱导路搜索）"
+  },
+  {
+    "id": "WOWII-189",
+    "domain": "图论 / 哈密顿性",
+    "source": "Written on the Wall II / formal-conjectures",
+    "file": "FormalConjectures/WrittenOnTheWallII/GraphConjecture189.lean",
+    "statement": "若 max_v distEven(v) <= 1 + σ(G)，则 G 存在哈密顿路",
+    "status": "OPEN",
+    "computational_tractability": "高"
+  },
+  {
+    "id": "OEIS-A104320",
+    "domain": "初等数论 / 进制表示",
+    "source": "OEIS A104320 (N. J. A. Sloane) / formal-conjectures",
+    "file": "FormalConjectures/OEIS/104320.lean",
+    "statement": "对所有 n > 15，2^n 的三进制表示至少包含一个 0",
+    "status": "OPEN",
+    "computational_tractability": "极高（数值检验易，但全局证明极难）"
+  },
+  {
+    "id": "OEIS-A100800",
+    "domain": "初等数论 / 数字和迭代",
+    "source": "OEIS A100800 / formal-conjectures",
+    "file": "FormalConjectures/OEIS/100800.lean",
+    "statement": "迭代 f(x)=x+s(x) 从 n 出发，对所有 n>0 必能达到 n 的倍数",
+    "status": "OPEN",
+    "computational_tractability": "高（适合周期与模算术分析）"
+  },
+  {
+    "id": "OEIS-A001146",
+    "domain": "初等数论 / 指数整除",
+    "source": "OEIS A001146 (M. F. Hasler, 2015) / formal-conjectures",
+    "file": "FormalConjectures/OEIS/1146.lean",
+    "statement": "对所有 k > 1，(k^4 - 1) | (2^k - 1) 当且仅当 k = 2^(2^n) (n >= 2)",
+    "status": "OPEN (反方向)",
+    "computational_tractability": "高（模算术筛查与反例搜索）"
+  },
+  {
+    "id": "OEIS-A108866",
+    "domain": "数论 / Wolstenholme 型同余",
+    "source": "OEIS A108866 / formal-conjectures",
+    "file": "FormalConjectures/OEIS/108866.lean",
+    "statement": "对 n > 3，numerator(-2/n + sum_{k=1}^n 2^k/k) ≡ 0 (mod n^2) 当且仅当 n 为素数",
+    "status": "OPEN",
+    "computational_tractability": "中高（有理数求和模检验）"
+  },
+  {
+    "id": "OEIS-A001157",
+    "domain": "解析/初等数论",
+    "source": "OEIS A001157 (Zhi-Wei Sun, 2015) / formal-conjectures",
+    "file": "FormalConjectures/OEIS/1157.lean",
+    "statement": "对每个 k >= 2，σ_k(n)/n^k (n>=1) 的小数部分两两不同",
+    "status": "OPEN",
+    "computational_tractability": "高（哈希碰撞检测）"
+  },
+  {
+    "id": "OEIS-A111291",
+    "domain": "数论 / 重构数分布",
+    "source": "OEIS A111291 (Colton / Zelinsky) / formal-conjectures",
+    "file": "FormalConjectures/OEIS/111291.lean",
+    "statement": "对所有 n，π(n) <= 2 * T(n)，其中 T(n) 为重构数计数（>= 7.42e13 已证，有限区间未闭环）",
+    "status": "OPEN (有限区间待验证)",
+    "computational_tractability": "高"
+  },
+  {
+    "id": "OQP-13-MUB",
+    "domain": "量子信息 / 理论物理",
+    "source": "Open Quantum Problems #13 / formal-conjectures",
+    "file": "FormalConjectures/OpenQuantumProblems/13.lean",
+    "statement": "确定 C^6 中互无偏基 (MUB) 的最大个数（猜想为 3，已知 <= 7）",
+    "status": "OPEN (量子信息核心难题)",
+    "computational_tractability": "中（复数矩阵正交优化，高维非凸）"
+  },
+  {
+    "id": "OQP-23-SIC",
+    "domain": "量子信息 / 理论物理",
+    "source": "Open Quantum Problems #23 / formal-conjectures",
+    "file": "FormalConjectures/OpenQuantumProblems/23.lean",
+    "statement": "验证低维未解维度（如 d=56, 58, 59, 60）中 SIC-POVM 的存在性",
+    "status": "OPEN",
+    "computational_tractability": "中（代数/数值群协变构造）"
+  },
+  {
+    "id": "OPT-6a-Frankl",
+    "domain": "极值组合 / 优化常数",
+    "source": "OptimizationConstants 6a (Frankl's Conjecture) / formal-conjectures",
+    "file": "FormalConjectures/OptimizationConstants/6a.lean",
+    "statement": "任意非平凡并闭族中至少存在一个元素属于至少一半的集合 (C_{6a} = 1/2)",
+    "status": "OPEN",
+    "computational_tractability": "中（有限集族搜索，已有信息熵下界 0.38234）"
+  }
+]
