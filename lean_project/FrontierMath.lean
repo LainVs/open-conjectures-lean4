@@ -9,4 +9,6 @@ import FrontierMath.FranklUnionClosed
 import FrontierMath.QuantumMUB
 import FrontierMath.ErdosStraus
 import FrontierMath.CernyConjecture
+import FrontierMath.FiniteFieldChar
+import FrontierMath.HadamardConjecture
 import FrontierMath.Audit

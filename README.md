@@ -5,7 +5,7 @@
 [![Standard Axioms Only](https://img.shields.io/badge/Axioms-Standard%20Only-success.svg)](#verification--axiom-audit)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-lightgrey.svg)](https://www.apache.org/licenses/LICENSE-2.0)
 
-> **Self-contained, zero-`sorry` Lean 4 formalizations and human-readable proofs for active open conjectures across 7 domains: Graph Theory, Number Theory, Combinatorial Game Theory, Extremal Set Theory, Quantum Information Theory, Diophantine Equations, and Automata Theory.**  
+> **Self-contained, zero-`sorry` Lean 4 formalizations and human-readable proofs for active open conjectures across 8 domains: Graph Theory, Number Theory, Combinatorial Game Theory, Extremal Set Theory, Quantum Information Theory, Diophantine Equations, Automata Theory, and Algebraic Combinatorics.**  
 > 本仓库针对多领域至今仍未解决（OPEN）的数学、理论物理与理论计算机科学前沿猜想，提供**零 `sorry`、纯 Lean 4.36.0 核心库自包含形式化证明**（无需拉取庞大 Mathlib 编译缓存）、Python 计算探索脚本及完整的人类可读自然语言解析报告。
 
 ---
@@ -22,6 +22,7 @@
 | **Open Quantum Problem #13: MUBs**<br>*(Mutually Unbiased Bases)* | 量子信息 / 理论物理 | **OPEN** *(复合维度)* | 基于精确高斯整数 $\mathbb{Z}[i]$ 证明张量积内积分解律、$N(d_1 d_2)\ge \min(N(d_1),N(d_2))$、$\mathbb{C}^2$ 三 Pauli MUB 及任意 $m$-qubit 空间 $N(2^m)\ge 3$ 下界 | [`QuantumMUB.lean`](lean_project/FrontierMath/QuantumMUB.lean) | [`QUANTUM_MUB_REPORT.md`](docs/QUANTUM_MUB_REPORT.md) |
 | **Erdős–Straus Conjecture**<br>*(1948)* | 加性数论 / 丢番图方程 | **OPEN** | 证明乘法封闭性、全部 $n \not\equiv 1 \pmod{24}$ 完全成立、最小反例必为素数且 $\equiv 1 \pmod{24}$，以及 $2\le n\le 100$ 全量验证 | [`ErdosStraus.lean`](lean_project/FrontierMath/ErdosStraus.lean) | [`ERDOS_STRAUS_REPORT.md`](docs/ERDOS_STRAUS_REPORT.md) |
 | **Černý's Conjecture**<br>*(1964)* | 理论计算机科学 / 自动机理论 | **OPEN** | 证明成对归并同步等价性、$n=1,2$ 完全解决、全维极值自动机 $C_n$ 的 $(n-1)^2$ 同步定理，以及 $C_3$ 无更短复位词的内核紧性证明 | [`CernyConjecture.lean`](lean_project/FrontierMath/CernyConjecture.lean) | [`CERNY_CONJECTURE_REPORT.md`](docs/CERNY_CONJECTURE_REPORT.md) |
+| **Hadamard Matrix Conjecture**<br>*(Hadamard, 1893)* | 代数组合 / 有限域特征和 | **OPEN** *(一般 $4k$ 阶)* | 从零构建 $\mathbb{F}_p$ 二次特征理论与 Jacobsthal 和，证明 Sylvester–Paley 必要性（$4\mid n$）、Kronecker 积闭包、全素数 $p\equiv 3\pmod 4$ 的 **Paley I 型构造**及 $12,20,24$ 阶显式存在性 | [`FiniteFieldChar.lean`](lean_project/FrontierMath/FiniteFieldChar.lean)<br>[`HadamardConjecture.lean`](lean_project/FrontierMath/HadamardConjecture.lean) | [`HADAMARD_PALEY_REPORT.md`](docs/HADAMARD_PALEY_REPORT.md) |
 
 ---
 
@@ -37,7 +38,8 @@
 │   ├── FRANKL_UNION_CLOSED_REPORT.md
 │   ├── QUANTUM_MUB_REPORT.md
 │   ├── ERDOS_STRAUS_REPORT.md
-│   └── CERNY_CONJECTURE_REPORT.md
+│   ├── CERNY_CONJECTURE_REPORT.md
+│   └── HADAMARD_PALEY_REPORT.md
 ├── lean_project/                           # 纯 Lean 4.36.0 自包含形式化工程
 │   ├── FrontierMath/
 │   │   ├── WowConjecture84.lean            # 有限简单图、最短路距离、半径、直径、诱导树
@@ -50,7 +52,9 @@
 │   │   ├── QuantumMUB.lean                 # 精确 Z[i] 张量积 MUB 理论与多量子比特下界
 │   │   ├── ErdosStraus.lean                # Erdős–Straus 模 24 归约与最小反例素数判据
 │   │   ├── CernyConjecture.lean            # Černý 同步自动机猜想基础情形与 C_n 全维同步
-│   │   └── Audit.lean                      # 53 项核心定理 #print axioms 公理审计
+│   │   ├── FiniteFieldChar.lean            # F_p 逆元、Legendre 特征可乘性与 Jacobsthal 和
+│   │   ├── HadamardConjecture.lean         # Hadamard 必要性、Kronecker 积与 Paley I 型构造
+│   │   └── Audit.lean                      # 67 项核心定理 #print axioms 公理审计
 │   └── lakefile.toml
 ├── research_targets/                       # 开放猜想调研与 Python 计算实验日志
 │   ├── RESEARCH_SURVEY.md                  # 从 1,918 个 formal-conjectures 开放题中筛选的调研报告
@@ -63,22 +67,22 @@
 
 ## 本地一键复现与验证 (Verification & Axiom Audit)
 
-本项目不依赖重型外部库，只需本地安装 Lean 4（`leanprover/lean4:v4.36.0`），即可在数秒内从零编译并完成全部 53 项核心定理的公理审计：
+本项目不依赖重型外部库，只需本地安装 Lean 4（`leanprover/lean4:v4.36.0`），即可在数秒内从零编译并完成全部 67 项核心定理的公理审计：
 
 ```bash
 cd lean_project
 lake build
 ```
 
-实测输出：`Build completed successfully (44 jobs).`，零错误、零警告，且 [`Audit.lean`](lean_project/FrontierMath/Audit.lean) 验证：
+实测输出：`Build completed successfully (50 jobs).`，零错误、零警告，且 [`Audit.lean`](lean_project/FrontierMath/Audit.lean) 验证：
 - 全项目零 `sorry`、零 `admit`、零自定义 `axiom`；
-- `HaslerA001146`、`ErdosStraus`（除反证法反例定理外）、`CernyConjecture`（除 `cerny_n3_no_shorter_reset` 外）及 `QuantumMUB.GaussInt.normSq_mul` 均为完全构造性证明，仅依赖 `[propext]` 或 `[propext, Quot.sound]`；
+- `HaslerA001146`、`ErdosStraus`（除反证法反例定理外）、`CernyConjecture`（除 `cerny_n3_no_shorter_reset` 外）、`FiniteFieldChar.mul_invMod_eq_one` / `prime_dvd_mul` 及 `QuantumMUB.GaussInt.normSq_mul` 均为完全构造性证明，仅依赖 `[propext]` 或 `[propext, Quot.sound]`；
 - 其余定理均仅依赖标准公理 `[propext, Classical.choice, Quot.sound]`。
 
 ---
 
 ## 检索关键词 (Keywords & Related Benchmarks)
-`Lean 4` · `Formal Mathematics` · `Open Conjectures` · `google-deepmind/formal-conjectures` · `Written on the Wall II` · `WOWII Conjecture 40` · `WOWII Conjecture 84` · `OEIS A001146` · `Hasler Conjecture` · `Catch-Up Game Conjecture` · `Frankl Union-Closed Sets Conjecture` · `Open Quantum Problems` · `Mutually Unbiased Bases` · `Quantum Information` · `Erdos-Straus Conjecture` · `Cerny Conjecture` · `Automata Theory` · `Graph Theory` · `Number Theory` · `Combinatorial Game Theory` · `Zero Sorry`
+`Lean 4` · `Formal Mathematics` · `Open Conjectures` · `google-deepmind/formal-conjectures` · `Written on the Wall II` · `WOWII Conjecture 40` · `WOWII Conjecture 84` · `OEIS A001146` · `Hasler Conjecture` · `Catch-Up Game Conjecture` · `Frankl Union-Closed Sets Conjecture` · `Open Quantum Problems` · `Mutually Unbiased Bases` · `Quantum Information` · `Erdos-Straus Conjecture` · `Cerny Conjecture` · `Hadamard Conjecture` · `Paley Construction` · `Jacobsthal Sum` · `Algebraic Combinatorics` · `Zero Sorry`
 
 ---
 

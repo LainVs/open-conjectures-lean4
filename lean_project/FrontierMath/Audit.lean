@@ -6,6 +6,8 @@ import FrontierMath.FranklUnionClosed
 import FrontierMath.QuantumMUB
 import FrontierMath.ErdosStraus
 import FrontierMath.CernyConjecture
+import FrontierMath.FiniteFieldChar
+import FrontierMath.HadamardConjecture
 
 -- Audit of WOWII Conjecture 84 Theorems (Graph Theory)
 #print axioms WowConjecture84.tree_ge_diam_add_one
@@ -75,3 +77,21 @@ import FrontierMath.CernyConjecture
 #print axioms CernyConjecture.cernyResetWord_length
 #print axioms CernyConjecture.cerny_automaton_sync_upper
 #print axioms CernyConjecture.cerny_n3_no_shorter_reset
+
+-- Audit of Finite Field Quadratic Character & Jacobsthal Sum Theorems
+#print axioms FiniteFieldChar.mul_invMod_eq_one
+#print axioms FiniteFieldChar.prime_dvd_mul
+#print axioms FiniteFieldChar.card_quadRes_eq
+#print axioms FiniteFieldChar.sum_chi_zero
+#print axioms FiniteFieldChar.chi_mul
+#print axioms FiniteFieldChar.chi_neg_one_of_mod4_eq3
+#print axioms FiniteFieldChar.jacobsthal_sum
+
+-- Audit of Hadamard Matrix Conjecture & Paley Type I Theorems (Algebraic Combinatorics)
+#print axioms HadamardConjecture.hadamard_order_nec
+#print axioms HadamardConjecture.hadamard_kronecker
+#print axioms HadamardConjecture.hadamard_pow_two
+#print axioms HadamardConjecture.hadamard_paley_type1
+#print axioms HadamardConjecture.hadamard_order_12
+#print axioms HadamardConjecture.hadamard_order_20
+#print axioms HadamardConjecture.hadamard_order_24
