@@ -2,6 +2,8 @@ import FrontierMath.WowConjecture84Sharpness
 import FrontierMath.WowConjecture40
 import FrontierMath.HaslerA001146
 import FrontierMath.CatchUpGame
+import FrontierMath.FranklUnionClosed
+import FrontierMath.QuantumMUB
 
 -- Audit of WOWII Conjecture 84 Theorems (Graph Theory)
 #print axioms WowConjecture84.tree_ge_diam_add_one
@@ -36,3 +38,20 @@ import FrontierMath.CatchUpGame
 #print axioms CatchUpGame.catchUp_odd_triangular_no_draw
 #print axioms CatchUpGame.catchUp_N3_draw
 #print axioms CatchUpGame.catchUp_N4_draw
+
+-- Audit of Frankl's Union-Closed Sets Conjecture Theorems (Extremal Set Theory)
+#print axioms FranklUnionClosed.frankl_of_singleton
+#print axioms FranklUnionClosed.frankl_of_pair
+#print axioms FranklUnionClosed.frankl_counterexample_min_size_three
+#print axioms FranklUnionClosed.powersetTwo_nodup
+#print axioms FranklUnionClosed.powersetTwo_union_closed
+#print axioms FranklUnionClosed.frankl_powerset_two_sharp
+
+-- Audit of Open Quantum Problem #13: MUB Theorems (Quantum Information Theory)
+#print axioms QuantumMUB.GaussInt.normSq_mul
+#print axioms QuantumMUB.dot_tensorVec
+#print axioms QuantumMUB.mub_tensor_ortho
+#print axioms QuantumMUB.mub_tensor_product
+#print axioms QuantumMUB.mub_family_tensor_product
+#print axioms QuantumMUB.qubit_three_mubs
+#print axioms QuantumMUB.multi_qubit_three_mubs_exist

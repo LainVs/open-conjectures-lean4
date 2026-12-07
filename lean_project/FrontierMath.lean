@@ -5,4 +5,6 @@ import FrontierMath.WowConjecture84Sharpness
 import FrontierMath.WowConjecture40
 import FrontierMath.HaslerA001146
 import FrontierMath.CatchUpGame
+import FrontierMath.FranklUnionClosed
+import FrontierMath.QuantumMUB
 import FrontierMath.Audit
