@@ -63,7 +63,8 @@ $$\text{tree}(G) \ge \text{diam}(G) + 1 \ge \text{rad}(G) + 1$$
 由此立即可推：
 - **当 $\delta(G) \ge 2$ 时**：$2 \cdot \text{rad}(G) \le \delta(G) \cdot \text{rad}(G) < \delta(G) \cdot (\text{rad}(G) + 1) \le \delta(G) \cdot \text{tree}(G)$，猜想严格成立。
 - **当 $\text{diam}(G) + 1 \ge 2 \cdot \text{rad}(G)$ 且 $\delta(G) \ge 1$ 时**：$2 \cdot \text{rad}(G) \le \text{diam}(G) + 1 \le \text{tree}(G) \le \delta(G) \cdot \text{tree}(G)$，猜想成立。
-- **反例必要条件归约**：若存在反例（满足 $\delta(G) \ge 1$ 且 $\delta(G) \cdot \text{tree}(G) < 2 \cdot \text{rad}(G)$），则必同时满足 $\delta(G) = 1$、$\text{diam}(G) + 2 \le 2 \cdot \text{rad}(G)$ 且 $\text{rad}(G) \ge 2$。
+- **半径 $\text{rad}(G) \le 2$ 完备解决**：当 $\delta(G) = 1$ 且 $\text{diam}(G) \ge 2$ 时，取度为 1 顶点 $v$ 的唯一邻点 $w$，任何从 $v$ 出发的最短路必经 $w$，故 $\text{ecc}(w) \le \text{diam}(G) - 1$，从而 $\text{rad}(G) + 1 \le \text{diam}(G)$（`diam_ge_rad_add_one_of_minDeg_eq_one`）。特别地，当 $\text{rad}(G) = 2$ 时必有 $\text{diam}(G) \ge 3$，进而 $\text{tree}(G) \ge \text{diam}(G) + 1 \ge 4 = 2 \cdot \text{rad}(G)$（`conjecture84_of_rad_le_two`）。
+- **强化反例必要条件归约**（`conjecture84_counterexample_necessary_conditions_strong`）：任何潜在反例必同时满足 $\delta(G) = 1$、$\text{diam}(G) + 2 \le 2 \cdot \text{rad}(G)$ 且 **$\text{rad}(G) \ge 3$**。
 
 ### 定理 3（紧性极值定理）
 在 5 顶点图 $G = C_4 + \text{pendant}$ 中：

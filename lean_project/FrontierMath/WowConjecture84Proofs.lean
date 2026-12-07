@@ -559,6 +559,159 @@ theorem conjecture84_counterexample_necessary_conditions (hn : 0 < n) (hconn : C
       omega
   exact ⟨hmd1, hdiam, hrad2⟩
 
+theorem listMin_mem_or_init (a : Nat) (l : List Nat) :
+    listMin a l = a ∨ listMin a l ∈ l := by
+  induction l generalizing a with
+  | nil => left; rfl
+  | cons x xs ih =>
+    simp only [listMin]
+    rcases ih (Nat.min a x) with h | h
+    · rw [h]
+      by_cases hax : a ≤ x
+      · left; simp [Nat.min_eq_left hax]
+      · right; simp [Nat.min_eq_right (Nat.le_of_not_le hax)]
+    · right; exact List.mem_cons_of_mem x h
+
+theorem minDeg_attained (hn : 0 < n) : ∃ v : Fin n, degree G v = minDeg G hn := by
+  unfold minDeg
+  rcases listMin_mem_or_init (degree G ⟨0, hn⟩) ((List.finRange n).map (degree G)) with h0 | hmem
+  · exact ⟨⟨0, hn⟩, h0.symm⟩
+  · rcases List.mem_map.mp hmem with ⟨v, _, hv⟩
+    exact ⟨v, hv⟩
+
+theorem exists_unique_of_countP_eq_one {α : Type} (p : α → Bool) (l : List α)
+    (hl : l.countP p = 1) : ∃ w ∈ l, p w = true ∧ ∀ x ∈ l, p x = true → x = w := by
+  induction l with
+  | nil => simp at hl
+  | cons a t ih =>
+    simp only [List.countP_cons] at hl
+    cases hpa : p a
+    · simp only [hpa, Bool.false_eq_true, ite_false, Nat.add_zero] at hl
+      rcases ih hl with ⟨w, hw_mem, hw_p, hw_uniq⟩
+      refine ⟨w, List.mem_cons_of_mem a hw_mem, hw_p, fun x hx hpx => ?_⟩
+      simp only [List.mem_cons] at hx
+      rcases hx with rfl | hxt
+      · rw [hpa] at hpx; contradiction
+      · exact hw_uniq x hxt hpx
+    · simp only [hpa, ite_true] at hl
+      have ht0 : t.countP p = 0 := by omega
+      have ht_false : ∀ x ∈ t, p x = false := by
+        clear ih hl hpa
+        induction t with
+        | nil => intro x hx; contradiction
+        | cons b r ihr =>
+          simp only [List.countP_cons] at ht0
+          intro x hx
+          simp only [List.mem_cons] at hx
+          cases hpb : p b
+          · simp only [hpb, Bool.false_eq_true, ite_false, Nat.add_zero] at ht0
+            rcases hx with rfl | hxr
+            · exact hpb
+            · exact ihr ht0 x hxr
+          · simp only [hpb, ite_true] at ht0; omega
+      refine ⟨a, by simp, hpa, fun x hx hpx => ?_⟩
+      simp only [List.mem_cons] at hx
+      rcases hx with rfl | hxt
+      · rfl
+      · rw [ht_false x hxt] at hpx; contradiction
+
+/-- **Radius-Diameter Separation under `δ(G) = 1`**:
+    If `G` is connected with `minDeg G = 1` and `2 ≤ diam G`, then the unique neighbor `w`
+    of any degree-1 vertex has eccentricity at most `diam G - 1`, so `rad G + 1 ≤ diam G`. -/
+theorem diam_ge_rad_add_one_of_minDeg_eq_one (hn : 0 < n) (hconn : Connected G)
+    (hmd : minDeg G hn = 1) (hdiam2 : 2 ≤ diam G hconn) :
+    rad G hn hconn + 1 ≤ diam G hconn := by
+  rcases minDeg_attained G hn with ⟨v, hv⟩
+  rw [hmd] at hv
+  unfold degree at hv
+  rcases exists_unique_of_countP_eq_one (fun x => G.adj v x) (List.finRange n) hv with
+    ⟨w, _, hvw, hw_uniq⟩
+  have huniq : ∀ x : Fin n, G.adj v x = true → x = w := fun x hx =>
+    hw_uniq x (List.mem_finRange x) hx
+  have hecc_w : ecc G hconn w ≤ diam G hconn - 1 := by
+    rcases ecc_attained G hconn w with ⟨z, hz⟩
+    rw [← hz]
+    by_cases hzv : z = v
+    · have hwalk : IsWalk G w z [w, z] := by
+        refine ⟨⟨by rw [hzv, G.symm]; exact hvw, trivial⟩, rfl, rfl⟩
+      have hmin := dist_min G hconn w z [w, z] hwalk
+      simp only [List.length_cons, List.length_nil] at hmin
+      omega
+    · rcases dist_spec G hconn v z with ⟨p, hp, hlen⟩
+      have hvz_ge1 : 1 ≤ dist G hconn v z := by
+        exact Classical.byContradiction fun h0 => by
+          have hdz : dist G hconn v z = 0 := by omega
+          rw [hdz] at hlen
+          have hu0 : p[0]'(by omega) = v := isWalk_head_getElem G hp (by omega)
+          have hl0 : p[p.length - 1]'(by omega) = z := isWalk_last_getElem G hp (by omega)
+          have h0_eq : p.length - 1 = 0 := by omega
+          simp only [h0_eq, hu0] at hl0
+          exact hzv hl0.symm
+      have hw_p := (isWalkList_iff_getElem G p).mp hp.1
+      have hp0 : p[0]'(by omega) = v := isWalk_head_getElem G hp (by omega)
+      have hp1_adj : G.adj v (p[1]'(by omega)) = true := by
+        have hadj0 := hw_p.2 0 (by omega)
+        simp only [hp0] at hadj0
+        exact hadj0
+      have hp1_w : p[1]'(by omega) = w := huniq _ hp1_adj
+      have htail_walk : IsWalk G w z p.tail := by
+        cases p with
+        | nil => simp at hlen
+        | cons a t =>
+          cases t with
+          | nil => simp at hlen; omega
+          | cons b r =>
+            have hp1_eq : (a :: b :: r)[1] = b := rfl
+            have hb_w : b = w := by simpa [hp1_eq] using hp1_w
+            have hwt : IsWalkList G (b :: r) := hp.1.2
+            have hhead_t : (b :: r).head? = some w := by simp [hb_w]
+            have hlast_t : (b :: r).getLast? = some z := by
+              have hgl := hp.2.2
+              simpa [List.getLast?] using hgl
+            exact ⟨hwt, hhead_t, hlast_t⟩
+      have hmin_wz := dist_min G hconn w z p.tail htail_walk
+      have htail_len : p.tail.length = dist G hconn v z := by
+        rw [List.length_tail, hlen]; omega
+      have hvz_diam : dist G hconn v z ≤ diam G hconn :=
+        Nat.le_trans (dist_le_ecc G hconn v z) (ecc_le_diam G hconn v)
+      omega
+  have hrad_le := rad_le_ecc G hn hconn w
+  omega
+
+/-- **WOWII Conjecture 84 — Complete Resolution for `rad(G) ≤ 2`**:
+    Every finite connected graph with positive minimum degree and `rad(G) ≤ 2`
+    satisfies WOWII Conjecture 84. -/
+theorem conjecture84_of_rad_le_two (hn : 0 < n) (hconn : Connected G)
+    (hdeg : 1 ≤ minDeg G hn) (hrad : rad G hn hconn ≤ 2) :
+    2 * rad G hn hconn ≤ minDeg G hn * maxInducedTree G hn := by
+  by_cases hmd2 : 2 ≤ minDeg G hn
+  · exact Nat.le_of_lt (conjecture84_of_minDeg_ge_two G hn hconn hmd2)
+  · have hmd1 : minDeg G hn = 1 := by omega
+    by_cases hrad1 : rad G hn hconn ≤ 1
+    · have htree := tree_ge_rad_add_one G hn hconn
+      rw [hmd1]; omega
+    · have hrad2 : rad G hn hconn = 2 := by omega
+      have hdiam2 : 2 ≤ diam G hconn := by
+        have := rad_le_diam G hn hconn; omega
+      have hsep := diam_ge_rad_add_one_of_minDeg_eq_one G hn hconn hmd1 hdiam2
+      have htree := tree_ge_diam_add_one G hn hconn
+      rw [hmd1]; omega
+
+/-- **Strengthened Core Reduction Theorem**:
+    Any finite connected graph with positive minimum degree violating WOWII Conjecture 84
+    must satisfy `minDeg G = 1`, `diam G + 2 ≤ 2 * rad G`, and `3 ≤ rad G`. -/
+theorem conjecture84_counterexample_necessary_conditions_strong (hn : 0 < n) (hconn : Connected G)
+    (hdeg : 1 ≤ minDeg G hn)
+    (hviol : minDeg G hn * maxInducedTree G hn < 2 * rad G hn hconn) :
+    minDeg G hn = 1 ∧ diam G hconn + 2 ≤ 2 * rad G hn hconn ∧ 3 ≤ rad G hn hconn := by
+  have hbase := conjecture84_counterexample_necessary_conditions G hn hconn hdeg hviol
+  have hrad3 : 3 ≤ rad G hn hconn :=
+    Classical.byContradiction fun hlt3 => by
+      have hle2 : rad G hn hconn ≤ 2 := by omega
+      have hok := conjecture84_of_rad_le_two G hn hconn hdeg hle2
+      omega
+  exact ⟨hbase.1, hbase.2.1, hrad3⟩
+
 end MainTheorems
 
 end WowConjecture84
