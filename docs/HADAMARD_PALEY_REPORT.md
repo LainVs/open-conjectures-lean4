@@ -28,8 +28,8 @@
 | :--- | :--- | :--- |
 | `mul_invMod_eq_one` | 素数模逆存在性：$a \cdot a^{-1} \equiv 1 \pmod p$ | 自建递归扩展欧几里得算法 `extGcd` 与 Bézout 恒等式 |
 | `prime_dvd_mul` | Euclid 引理：$p \mid ab \implies p \mid a \lor p \mid b$ | 由 `mul_invMod_eq_one` 直接导出 |
-| `card_quadRes_eq` | 奇素数二次剩余计数：$|QR| = (p-1)/2$ | 构造 $\{1, \dots, (p-1)/2\} \to QR$ 的平方双射 $x \mapsto x^2 \bmod p$ |
-| `sum_chi_zero` | 特征零和：$\sum_{x=0}^{p-1} \chi(x) = 0$ | 结合 $|QR| = |QNR| = (p-1)/2$ |
+| `card_quadRes_eq` | 奇素数二次剩余计数：$\lvert QR\rvert = (p-1)/2$ | 构造 $\{1, \dots, (p-1)/2\} \to QR$ 的平方双射 $x \mapsto x^2 \bmod p$ |
+| `sum_chi_zero` | 特征零和：$\sum_{x=0}^{p-1} \chi(x) = 0$ | 结合 $\lvert QR\rvert = \lvert QNR\rvert = (p-1)/2$ |
 | `chi_mul` | 特征可乘性：$\chi(ab) = \chi(a)\chi(b)$ | 当 $a,b \in QNR$ 时利用 $x \mapsto ax$ 将 $QR$ 单射满射至 $QNR$，从而迫使 $b \mapsto ab \in QR$ |
 | `chi_neg_one_of_mod4_eq3` | 对 $p \equiv 3 \pmod 4$ 有 $\chi(-1) = -1$ | 若 $\chi(-1)=1$，则 $x \mapsto p - x$ 是 $QR$ 上的无不动点对合，迫使 $2 \mid \frac{p-1}{2}$，与 $p \equiv 3 \pmod 4$ 矛盾 |
 | `jacobsthal_sum` | **Jacobsthal 和**：$\sum_{x=0}^{p-1} \chi(x)\chi(x+c) = -1$ | 利用 $\chi(x)\chi(x+c) = \chi(1 + c x^{-1})$ 及双射 $x \mapsto (1 + c x^{-1}) \bmod p$ 映至 $\mathbb{F}_p \setminus \{1\}$ |

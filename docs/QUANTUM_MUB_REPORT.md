@@ -35,7 +35,7 @@ $$|\langle u_i | v_j \rangle|^2 = \frac{1}{d}, \qquad \forall\, 0 \le i, j < d,$
 
 | 定理名称 | 数学/物理内容 | 核心证明方法 |
 | :--- | :--- | :--- |
-| `GaussInt.normSq_mul` | 复数模长平方可乘性：$|z \cdot w|^2 = |z|^2 \cdot |w|^2$ | 精确整数环展开与交叉项恒等式 |
+| `GaussInt.normSq_mul` | 复数模长平方可乘性：$\lvert z \cdot w\rvert^2 = \lvert z\rvert^2 \cdot \lvert w\rvert^2$ | 精确整数环展开与交叉项恒等式 |
 | `dot_tensorVec` | 张量积内积分解律：$\langle u_1 \otimes u_2, v_1 \otimes v_2 \rangle = \langle u_1, v_1 \rangle \cdot \langle u_2, v_2 \rangle$ | 对维度 $d_1$ 归纳并结合 `sumFin_add_split` 与整除模分解 |
 | `mub_tensor_ortho` | 两个缩放正交基的张量积仍是维度 $d_1 d_2$ 的缩放正交基 | 商与余数分类讨论 + `dot_tensorVec` |
 | `mub_tensor_product` | 两对 MUB 的张量积仍是维度 $d_1 d_2$ 的一对 MUB | `dot_tensorVec` + `GaussInt.normSq_mul` |

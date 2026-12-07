@@ -8,6 +8,7 @@ import FrontierMath.ErdosStraus
 import FrontierMath.CernyConjecture
 import FrontierMath.FiniteFieldChar
 import FrontierMath.HadamardConjecture
+import FrontierMath.RamseyPaley
 
 -- Audit of WOWII Conjecture 84 Theorems (Graph Theory)
 #print axioms WowConjecture84.tree_ge_diam_add_one
@@ -86,6 +87,8 @@ import FrontierMath.HadamardConjecture
 #print axioms FiniteFieldChar.chi_mul
 #print axioms FiniteFieldChar.chi_neg_one_of_mod4_eq3
 #print axioms FiniteFieldChar.jacobsthal_sum
+#print axioms FiniteFieldChar.wilson_theorem
+#print axioms FiniteFieldChar.chi_neg_one_of_mod4_eq1
 
 -- Audit of Hadamard Matrix Conjecture & Paley Type I Theorems (Algebraic Combinatorics)
 #print axioms HadamardConjecture.hadamard_order_nec
@@ -95,3 +98,13 @@ import FrontierMath.HadamardConjecture
 #print axioms HadamardConjecture.hadamard_order_12
 #print axioms HadamardConjecture.hadamard_order_20
 #print axioms HadamardConjecture.hadamard_order_24
+
+-- Audit of Ramsey Theory & Paley Strongly Regular Graph Theorems
+#print axioms RamseyPaley.paleyGraph_regular
+#print axioms RamseyPaley.paleyGraph_self_complementary
+#print axioms RamseyPaley.paleyGraph_srg_common_neighbors
+#print axioms RamseyPaley.handshaking_even
+#print axioms RamseyPaley.ramsey_erdos_szekeres
+#print axioms RamseyPaley.ramsey_parity_bound
+#print axioms RamseyPaley.ramsey_3_3_exact
+#print axioms RamseyPaley.ramsey_4_4_exact

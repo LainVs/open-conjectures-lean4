@@ -11,4 +11,5 @@ import FrontierMath.ErdosStraus
 import FrontierMath.CernyConjecture
 import FrontierMath.FiniteFieldChar
 import FrontierMath.HadamardConjecture
+import FrontierMath.RamseyPaley
 import FrontierMath.Audit

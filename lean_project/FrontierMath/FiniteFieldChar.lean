@@ -963,4 +963,337 @@ theorem jacobsthal_sum {p c : Nat} (hp : IsPrime p) (hodd : p % 2 = 1) (hc : c %
   rw [hchi1] at her1
   omega
 
+/-- Product of a list of natural numbers. -/
+def prodList : List Nat → Nat
+  | [] => 1
+  | a :: t => a * prodList t
+
+@[simp] theorem prodList_nil : prodList [] = 1 := rfl
+@[simp] theorem prodList_cons (a : Nat) (t : List Nat) : prodList (a :: t) = a * prodList t := rfl
+
+theorem prodList_append (L1 L2 : List Nat) :
+    prodList (L1 ++ L2) = prodList L1 * prodList L2 := by
+  induction L1 with
+  | nil => simp
+  | cons a t ih => simp [ih, Nat.mul_assoc]
+
+theorem prodList_mod_erase (p : Nat) :
+    ∀ {L : List Nat} {a : Nat}, a ∈ L → (a * prodList (L.erase a)) % p = (prodList L) % p
+  | [], _, h => absurd h (by simp)
+  | x :: t, a, h => by
+    by_cases hax : x = a
+    · subst hax
+      simp [List.erase_cons_head]
+    · have hmem : a ∈ t := by
+        rcases List.mem_cons.mp h with rfl | ht
+        · exact absurd rfl hax
+        · exact ht
+      have hne : (x == a) = false := beq_false_of_ne hax
+      rw [List.erase_cons]
+      simp [hne]
+      have ih := prodList_mod_erase p hmem
+      rw [← Nat.mul_assoc, Nat.mul_comm a x, Nat.mul_assoc, Nat.mul_mod x, ih, ← Nat.mul_mod]
+
+theorem prodList_mod_eq_of_nodup_equiv (p : Nat) :
+    ∀ {L1 L2 : List Nat}, L1.Nodup → L2.Nodup → (∀ x, x ∈ L1 ↔ x ∈ L2) →
+      prodList L1 % p = prodList L2 % p
+  | [], L2, _, _, heq => by
+    cases L2 with
+    | nil => rfl
+    | cons b _ =>
+      have hb : b ∈ ([] : List Nat) := (heq b).mpr (by simp)
+      simp at hb
+  | a :: t, L2, hn1, hn2, heq => by
+    have ha2 : a ∈ L2 := (heq a).mp (by simp)
+    have hnot : a ∉ t := (List.nodup_cons.mp hn1).1
+    have hnt : t.Nodup := (List.nodup_cons.mp hn1).2
+    have hne2 : (L2.erase a).Nodup := hn2.erase a
+    have heq' : ∀ x, x ∈ t ↔ x ∈ L2.erase a := by
+      intro x
+      constructor
+      · intro hx
+        have hne : x ≠ a := fun h => hnot (h ▸ hx)
+        exact (List.mem_erase_of_ne hne).mpr ((heq x).mp (by simp [hx]))
+      · intro hx
+        have hne : x ≠ a := ne_of_mem_erase_nodup hn2 hx
+        have hx2 : x ∈ L2 := List.mem_of_mem_erase hx
+        rcases List.mem_cons.mp ((heq x).mpr hx2) with rfl | ht
+        · exact absurd rfl hne
+        · exact ht
+    have ih := prodList_mod_eq_of_nodup_equiv p hnt hne2 heq'
+    have her := prodList_mod_erase p ha2
+    simp only [prodList_cons]
+    rw [Nat.mul_mod a (prodList t), ih, ← Nat.mul_mod, her]
+
+theorem prodList_mod_involution_one (p : Nat) (f : Nat → Nat) :
+    ∀ n : Nat, ∀ L : List Nat, L.length ≤ n → L.Nodup →
+      (∀ x ∈ L, f x ∈ L ∧ f x ≠ x ∧ f (f x) = x ∧ (x * f x) % p = 1 % p) →
+      prodList L % p = 1 % p
+  | _, [], _, _, _ => rfl
+  | 0, _ :: _, hlen, _, _ => by simp at hlen
+  | n + 1, a :: t, hlen, hnodup, hinv => by
+    have ha_not : a ∉ t := (List.nodup_cons.mp hnodup).1
+    have ht_nodup : t.Nodup := (List.nodup_cons.mp hnodup).2
+    have hfa := hinv a (by simp)
+    have hfa_in_t : f a ∈ t := by
+      rcases List.mem_cons.mp hfa.1 with h | ht
+      · exact absurd h hfa.2.1
+      · exact ht
+    let L' := t.erase (f a)
+    have hL'_nodup : L'.Nodup := ht_nodup.erase (f a)
+    have hL'_len : L'.length + 2 = (a :: t).length := by
+      dsimp only [L']
+      have h1 := List.length_erase_of_mem hfa_in_t
+      have h2 : 0 < t.length := List.length_pos_of_mem hfa_in_t
+      simp only [List.length_cons]
+      omega
+    have hL'_le : L'.length ≤ n := by have := hlen; omega
+    have hL'_inv : ∀ x ∈ L', f x ∈ L' ∧ f x ≠ x ∧ f (f x) = x ∧ (x * f x) % p = 1 % p := by
+      intro x hx
+      have hx_t : x ∈ t := List.mem_of_mem_erase hx
+      have hx_ne_fa : x ≠ f a := ne_of_mem_erase_nodup ht_nodup hx
+      have hx_ne_a : x ≠ a := fun h => ha_not (h ▸ hx_t)
+      have hfx := hinv x (List.mem_cons_of_mem a hx_t)
+      have hfx_ne_a : f x ≠ a := by
+        intro h
+        have : f (f x) = f a := congrArg f h
+        rw [hfx.2.2.1] at this
+        exact hx_ne_fa this
+      have hfx_ne_fa : f x ≠ f a := by
+        intro h
+        have : f (f x) = f (f a) := congrArg f h
+        rw [hfx.2.2.1, hfa.2.2.1] at this
+        exact hx_ne_a this
+      have hfx_t : f x ∈ t := by
+        rcases List.mem_cons.mp hfx.1 with h | ht
+        · exact absurd h hfx_ne_a
+        · exact ht
+      exact ⟨(List.mem_erase_of_ne hfx_ne_fa).mpr hfx_t, hfx.2⟩
+    have ih := prodList_mod_involution_one p f n L' hL'_le hL'_nodup hL'_inv
+    have her := prodList_mod_erase p hfa_in_t
+    dsimp only [L'] at ih
+    have ht_mod : prodList t % p = f a % p := by
+      rw [← her, Nat.mul_mod (f a), ih, ← Nat.mul_mod, Nat.mul_one]
+    rw [prodList_cons, Nat.mul_mod a (prodList t), ht_mod, ← Nat.mul_mod, hfa.2.2.2]
+
+/-- Theorem 7 (Wilson's Theorem): For any prime `p`, `(p - 1)! ≡ p - 1 (mod p)`. -/
+theorem wilson_theorem {p : Nat} (hp : IsPrime p) :
+    prodList (nzList p) % p = p - 1 := by
+  have hp2 : 2 ≤ p := hp.1
+  by_cases hp_eq2 : p = 2
+  · subst hp_eq2; decide
+  · have hp3 : 3 ≤ p := by omega
+    have h1_mem : 1 ∈ nzList p := (mem_nzList_iff (by omega)).mpr ⟨by omega, by omega⟩
+    let L1 := (nzList p).erase 1
+    have hpm1_mem : p - 1 ∈ L1 := (List.mem_erase_of_ne (by omega)).mpr
+      ((mem_nzList_iff (by omega)).mpr ⟨by omega, by omega⟩)
+    let L := L1.erase (p - 1)
+    have hL_nodup : L.Nodup := ((nzList_nodup p).erase 1).erase (p - 1)
+    have hL_mem : ∀ x, x ∈ L ↔ (2 ≤ x ∧ x ≤ p - 2) := by
+      intro x
+      dsimp only [L, L1]
+      constructor
+      · intro hx
+        have hne_pm1 := ne_of_mem_erase_nodup ((nzList_nodup p).erase 1) hx
+        have hx1 := List.mem_of_mem_erase hx
+        have hne_1 := ne_of_mem_erase_nodup (nzList_nodup p) hx1
+        have hx0 := (mem_nzList_iff (by omega)).mp (List.mem_of_mem_erase hx1)
+        omega
+      · intro ⟨hx2, hxpm2⟩
+        exact (List.mem_erase_of_ne (by omega)).mpr
+          ((List.mem_erase_of_ne (by omega)).mpr ((mem_nzList_iff (by omega)).mpr ⟨by omega, by omega⟩))
+    have hinv_spec : ∀ x ∈ L, invMod p x ∈ L ∧ invMod p x ≠ x ∧ invMod p (invMod p x) = x ∧
+        (x * invMod p x) % p = 1 % p := by
+      intro x hx
+      have hxb := (hL_mem x).mp hx
+      have hx0 : x % p ≠ 0 := by rw [Nat.mod_eq_of_lt (by omega)]; omega
+      have hmul1 := mul_invMod_eq_one hp hx0
+      have hinv_lt := invMod_lt (a := x) (by omega : 0 < p)
+      have hinv_ne0 : invMod p x ≠ 0 := by
+        intro hz; rw [hz, Nat.mul_zero, Nat.zero_mod] at hmul1; omega
+      have hinv_ne1 : invMod p x ≠ 1 := by
+        intro h1; rw [h1, Nat.mul_one, Nat.mod_eq_of_lt (by omega)] at hmul1; omega
+      have hinv_ne_pm1 : invMod p x ≠ p - 1 := by
+        intro hpm1
+        have hmul2 : (x * (p - 1) + x) % p = 0 := by
+          have : x * (p - 1) + x = x * p := by
+            simp only [Nat.mul_sub, Nat.mul_one]
+            have : x ≤ x * p := Nat.le_mul_of_pos_right x (by omega)
+            omega
+          rw [this, Nat.mul_mod_left]
+        rw [hpm1] at hmul1
+        rw [Nat.add_mod (x * (p - 1)), hmul1, Nat.mod_eq_of_lt (by omega : x < p)] at hmul2
+        rw [Nat.mod_eq_of_lt (by omega : 1 + x < p)] at hmul2
+        omega
+      have hinv_mem : invMod p x ∈ L := (hL_mem _).mpr ⟨by omega, by omega⟩
+      have hne_self : invMod p x ≠ x := by
+        intro heq
+        rw [heq] at hmul1
+        have hdvd : p ∣ (x - 1) * (x + 1) := by
+          have hsq : (x - 1) * (x + 1) + 1 = x * x := by
+            simp only [Nat.sub_mul, Nat.mul_add, Nat.one_mul, Nat.mul_one]
+            have : x ≤ x * x := Nat.le_mul_of_pos_right x (by omega)
+            omega
+          apply Nat.dvd_of_mod_eq_zero
+          have h1 : ((x - 1) * (x + 1) + 1) % p = 1 := by rw [hsq, hmul1]
+          rw [Nat.add_mod ((x - 1) * (x + 1)) 1, Nat.mod_eq_of_lt (by omega : 1 < p)] at h1
+          let r := ((x - 1) * (x + 1)) % p
+          have hr : r < p := Nat.mod_lt _ (by omega)
+          change (r + 1) % p = 1 at h1
+          by_cases hsum : r + 1 < p
+          · rw [Nat.mod_eq_of_lt hsum] at h1; omega
+          · have : r + 1 = p := by omega
+            rw [this, Nat.mod_self] at h1; omega
+        rcases prime_dvd_mul hp hdvd with h1 | h2
+        · have : x - 1 = 0 := by
+            by_cases hz : x - 1 = 0
+            · exact hz
+            · exact absurd (Nat.le_of_dvd (by omega) h1) (by omega)
+          omega
+        · have : x + 1 = p := by
+            have := Nat.le_of_dvd (by omega) h2
+            omega
+          omega
+      have hinv_inv : invMod p (invMod p x) = x := by
+        have hinv0 : invMod p x % p ≠ 0 := by rw [Nat.mod_eq_of_lt hinv_lt]; omega
+        have hmul2 := mul_invMod_eq_one hp hinv0
+        have hinv2_lt := invMod_lt (a := invMod p x) (by omega : 0 < p)
+        have h1 : (x * (invMod p x * invMod p (invMod p x))) % p = x := by
+          rw [Nat.mul_mod x, hmul2, Nat.mul_one, Nat.mod_mod, Nat.mod_eq_of_lt (by omega)]
+        have h2 : (invMod p (invMod p x) * (x * invMod p x)) % p = invMod p (invMod p x) := by
+          rw [Nat.mul_mod (invMod p (invMod p x)), hmul1, Nat.mul_one, Nat.mod_mod,
+              Nat.mod_eq_of_lt hinv2_lt]
+        have hswap : x * (invMod p x * invMod p (invMod p x)) =
+            invMod p (invMod p x) * (x * invMod p x) := by
+          simp only [Nat.mul_left_comm, Nat.mul_comm]
+        rw [hswap] at h1
+        exact h2.symm.trans h1
+      refine ⟨hinv_mem, hne_self, hinv_inv, ?_⟩
+      rw [hmul1, Nat.mod_eq_of_lt (by omega : 1 < p)]
+    have hL_prod := prodList_mod_involution_one p (invMod p) L.length L (Nat.le_refl _) hL_nodup hinv_spec
+    have her1 := prodList_mod_erase p h1_mem
+    have her2 := prodList_mod_erase p hpm1_mem
+    change (1 * prodList L1) % p = prodList (nzList p) % p at her1
+    change ((p - 1) * prodList L) % p = prodList L1 % p at her2
+    rw [Nat.one_mul] at her1
+    rw [← her1, ← her2, Nat.mul_mod (p - 1) (prodList L), hL_prod,
+        Nat.mod_eq_of_lt (by omega : 1 < p), Nat.mul_one, Nat.mod_mod,
+        Nat.mod_eq_of_lt (by omega : p - 1 < p)]
+
+/-- Theorem 8 (First Supplement to Quadratic Reciprocity):
+    For any prime `p ≡ 1 (mod 4)`, `χ(-1) = 1` (i.e. `chi p (p - 1) = 1`). -/
+theorem chi_neg_one_of_mod4_eq1 {p : Nat} (hp : IsPrime p) (hp4 : p % 4 = 1) :
+    chi p (p - 1) = 1 := by
+  have hp2 : 2 ≤ p := hp.1
+  have h5 : 5 ≤ p := by omega
+  have hdisj : ∀ L : List Nat, (∀ x ∈ L, x < p) →
+      prodList (L.map (fun x => p - x)) % p = (prodList L * (p - 1) ^ L.length) % p := by
+    intro L hlt
+    induction L with
+    | nil => simp
+    | cons x t ih =>
+      have hx : x < p := hlt x (by simp)
+      have iht := ih (fun y hy => hlt y (by simp [hy]))
+      simp only [List.map_cons, prodList_cons, List.length_cons]
+      have hneg : ((p - 1) * x) % p = (p - x) % p := by
+        have h1 : (p - 1) * x + x = p * x := by
+          simp only [Nat.sub_mul, Nat.one_mul]
+          have : x ≤ p * x := Nat.le_mul_of_pos_left x (by omega)
+          omega
+        have h2 : ((p - 1) * x + x) % p = 0 := by rw [h1, Nat.mul_mod_right]
+        rw [Nat.add_mod ((p - 1) * x) x, Nat.mod_eq_of_lt hx] at h2
+        let r := ((p - 1) * x) % p
+        have hr : r < p := Nat.mod_lt _ (by omega)
+        change (r + x) % p = 0 at h2
+        by_cases hx0 : x = 0
+        · subst hx0; simp
+        · by_cases hsum : r + x < p
+          · rw [Nat.mod_eq_of_lt hsum] at h2; omega
+          · have hde : r + x = p + (r + x - p) := by omega
+            rw [hde, Nat.add_mod_left, Nat.mod_eq_of_lt (by omega)] at h2
+            rw [Nat.mod_eq_of_lt (by omega : p - x < p)]
+            omega
+      rw [Nat.mul_mod (p - x), ← hneg, iht, ← Nat.mul_mod]
+      have hpow : (p - 1) ^ (t.length + 1) = (p - 1) * (p - 1) ^ t.length := by
+        rw [Nat.pow_succ, Nat.mul_comm]
+      rw [hpow]
+      have hreassoc : ((p - 1) * x) * (prodList t * (p - 1) ^ t.length) =
+          (x * prodList t) * ((p - 1) * (p - 1) ^ t.length) := by
+        simp only [Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm]
+      rw [hreassoc]
+  -- Pair `nzList p` with `halfList p ++ (halfList p).map (fun x => p - x)`.
+  let R := halfList p ++ (halfList p).map (fun x => p - x)
+  have hR_nodup : R.Nodup := by
+    apply List.nodup_append.mpr
+    refine ⟨halfList_nodup p, ?_, ?_⟩
+    · apply nodup_map_inj (fun x => p - x) (halfList_nodup p)
+      intro x hx y hy hfeq
+      rw [mem_halfList_iff] at hx hy
+      omega
+    · intro x hx y hy hxy
+      rw [List.mem_map] at hy
+      rcases hy with ⟨z, hz, rfl⟩
+      rw [mem_halfList_iff] at hx hz
+      omega
+  have hR_equiv : ∀ x, x ∈ nzList p ↔ x ∈ R := by
+    intro x
+    rw [mem_nzList_iff (by omega), List.mem_append, List.mem_map, mem_halfList_iff]
+    constructor
+    · intro ⟨h0, hlt⟩
+      by_cases hle : x ≤ (p - 1) / 2
+      · exact Or.inl ⟨by omega, hle⟩
+      · right
+        refine ⟨p - x, mem_halfList_iff.mpr ⟨by omega, by omega⟩, by omega⟩
+    · intro h
+      rcases h with ⟨h1, h2⟩ | ⟨z, hz, rfl⟩
+      · omega
+      · rw [mem_halfList_iff] at hz; omega
+  have hprod_eq := prodList_mod_eq_of_nodup_equiv p (nzList_nodup p) hR_nodup hR_equiv
+  dsimp only [R] at hprod_eq
+  rw [prodList_append, Nat.mul_mod (prodList (halfList p))] at hprod_eq
+  have hhalf_lt : ∀ x ∈ halfList p, x < p := by
+    intro x hx; rw [mem_halfList_iff] at hx; omega
+  rw [hdisj (halfList p) hhalf_lt, ← Nat.mul_mod] at hprod_eq
+  have heven_pow : ((p - 1) ^ (halfList p).length) % p = 1 := by
+    rw [halfList_length]
+    let m := (p - 1) / 4
+    have hdiv2 : (p - 1) / 2 = 2 * m := by omega
+    rw [hdiv2, Nat.pow_mul]
+    have hsq : ((p - 1) ^ 2) % p = 1 := by
+      have h1 : (p - 1) ^ 2 + 2 * p = p * p + 1 := by
+        have hint : (((p - 1) ^ 2 + 2 * p : Nat) : Int) = ((p * p + 1 : Nat) : Int) := by
+          have hsub : ((p - 1 : Nat) : Int) = (p : Int) - 1 := by omega
+          rw [Nat.pow_two]
+          simp only [Int.natCast_add, Int.natCast_mul, hsub]
+          rw [Int.sub_mul, Int.mul_sub, Int.one_mul, Int.mul_one]
+          omega
+        exact Int.ofNat.inj hint
+      have h2 : ((p - 1) ^ 2 + p * 2) % p = (p * p + 1) % p := by
+        rw [Nat.mul_comm p 2, h1]
+      rw [Nat.add_mul_mod_self_left, Nat.mul_add_mod, Nat.mod_eq_of_lt (by omega : 1 < p)] at h2
+      exact h2
+    have hpow_mod : ∀ k a : Nat, a % p = 1 → (a ^ k) % p = 1 := by
+      intro k a ha
+      induction k with
+      | zero => simp; exact Nat.mod_eq_of_lt (by omega)
+      | succ k ih =>
+        rw [Nat.pow_succ, Nat.mul_mod, ih, ha, Nat.one_mul]
+        exact Nat.mod_eq_of_lt (by omega)
+    exact hpow_mod m ((p - 1) ^ 2) hsq
+  have hreassoc : prodList (halfList p) * (prodList (halfList p) * (p - 1) ^ (halfList p).length) =
+      (prodList (halfList p) * prodList (halfList p)) * (p - 1) ^ (halfList p).length := by
+    rw [Nat.mul_assoc]
+  rw [hreassoc, Nat.mul_mod (prodList (halfList p) * prodList (halfList p)), heven_pow,
+      Nat.mul_one, Nat.mod_mod, wilson_theorem hp] at hprod_eq
+  let u := prodList (halfList p) % p
+  have hu_lt : u < p := Nat.mod_lt _ (by omega)
+  have husq : (u * u) % p = p - 1 := by
+    dsimp only [u]
+    rw [← Nat.mul_mod, ← hprod_eq]
+  have hqr : isQuadRes p (p - 1) = true := by
+    rw [isQuadRes_iff]
+    exact ⟨u, hu_lt, by rw [husq, Nat.mod_eq_of_lt (by omega)]⟩
+  have hne0' : p - 1 ≠ 0 := by omega
+  simp [chi, Nat.mod_eq_of_lt (by omega : p - 1 < p), hne0', hqr]
+
 end FiniteFieldChar

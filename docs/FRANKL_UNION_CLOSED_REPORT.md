@@ -11,7 +11,8 @@
 **Frankl 并闭集猜想（1979）**是极值集合论与信息论中最著名的未解问题之一：
 
 > 设 $\mathcal{F}$ 是一个有限非空**并闭集族**（即对任意 $A, B \in \mathcal{F}$，都有 $A \cup B \in \mathcal{F}$），且 $\mathcal{F}$ 至少包含一个非空集合。则必存在某个元素 $x$，使得包含 $x$ 的集合数不少于总集合数的一半，即：
-> $$2 \cdot |\{S \in \mathcal{F} : x \in S\}| \ge |\mathcal{F}|.$$
+>
+> $$2 \cdot \lvert\{S \in \mathcal{F} : x \in S\}\rvert \ge \lvert\mathcal{F}\rvert.$$
 
 尽管 2022 年底 Gilmer 利用信息熵方法取得了里程碑式突破（证明了常数下界 $0.01$，随后 Alweiss–Huang–Sellke、Chase–Lovett、Cambie 将其推进到 $\frac{3-\sqrt{5}}{2} \approx 0.38234$），但距离原始猜想的 $1/2$ 上界仍有本质鸿沟。
 
@@ -23,12 +24,12 @@
 
 | 定理名称 | 数学内容 | 核心证明思路 |
 | :--- | :--- | :--- |
-| `frankl_of_singleton` | 若并闭集族 $\mathcal{F}$ 含单元素集 $\{a\}$，则 $2 \cdot \text{freq}(\mathcal{F}, a) \ge |\mathcal{F}|$ | 在不包含 $a$ 的子族 $\mathcal{F}_0$ 上构造映射 $S \mapsto S \cup \{a\}$，证明其单射且落入 $\mathcal{F}_1$ |
-| `frankl_of_pair` | 若并闭集族 $\mathcal{F}$ 含二元集 $P = \{a, b\}$（$a \ne b$），则 $2 \cdot \text{freq}(\mathcal{F}, a) \ge |\mathcal{F}|$ 或 $2 \cdot \text{freq}(\mathcal{F}, b) \ge |\mathcal{F}|$ | 将 $\mathcal{F}$ 四分划为 $\mathcal{F}_{00}, \mathcal{F}_{10}, \mathcal{F}_{01}, \mathcal{F}_{11}$，证明 $S \mapsto S \cup P$ 是从 $\mathcal{F}_{00}$ 到 $\mathcal{F}_{11}$ 的单射，从而 $|\mathcal{F}_{00}| \le |\mathcal{F}_{11}|$ |
-| `frankl_counterexample_min_size_three` | **最小反例基数下界定理**：任何违反 Frankl 猜想的并闭集族，其所有非空成员集合的基数必须满足 $|P| \ge 3$ | 结合 `frankl_of_singleton`（排除 $|P|=1$）与 `frankl_of_pair`（排除 $|P|=2$）直接导出矛盾 |
+| `frankl_of_singleton` | 若并闭集族 $\mathcal{F}$ 含单元素集 $\{a\}$，则 $2 \cdot \text{freq}(\mathcal{F}, a) \ge \lvert\mathcal{F}\rvert$ | 在不包含 $a$ 的子族 $\mathcal{F}_0$ 上构造映射 $S \mapsto S \cup \{a\}$，证明其单射且落入 $\mathcal{F}_1$ |
+| `frankl_of_pair` | 若并闭集族 $\mathcal{F}$ 含二元集 $P = \{a, b\}$（$a \ne b$），则 $2 \cdot \text{freq}(\mathcal{F}, a) \ge \lvert\mathcal{F}\rvert$ 或 $2 \cdot \text{freq}(\mathcal{F}, b) \ge \lvert\mathcal{F}\rvert$ | 将 $\mathcal{F}$ 四分划为 $\mathcal{F}_{00}, \mathcal{F}_{10}, \mathcal{F}_{01}, \mathcal{F}_{11}$，证明 $S \mapsto S \cup P$ 是从 $\mathcal{F}_{00}$ 到 $\mathcal{F}_{11}$ 的单射，从而 $\lvert\mathcal{F}_{00}\rvert \le \lvert\mathcal{F}_{11}\rvert$ |
+| `frankl_counterexample_min_size_three` | **最小反例基数下界定理**：任何违反 Frankl 猜想的并闭集族，其所有非空成员集合的基数必须满足 $\lvert P\rvert \ge 3$ | 结合 `frankl_of_singleton`（排除 $\lvert P\rvert=1$）与 `frankl_of_pair`（排除 $\lvert P\rvert=2$）直接导出矛盾 |
 | `powersetTwo_nodup` | $\text{Fin } 2$ 全幂集 $\mathcal{P}(\text{Fin } 2)$ 无重复 | `decide` 内核直接验证 |
 | `powersetTwo_union_closed` | $\mathcal{P}(\text{Fin } 2)$ 为并闭集族 | 对 $4 \times 4$ 组合穷举并由 `decide` 验证 |
-| `frankl_powerset_two_sharp` | **紧性（Sharpness）定理**：在 $\mathcal{P}(\text{Fin } 2)$ 中，对任意 $x \in \text{Fin } 2$ 精确取等 $2 \cdot \text{freq}(\mathcal{F}, x) = |\mathcal{F}| = 4$ | `decide +revert` 内核验证 |
+| `frankl_powerset_two_sharp` | **紧性（Sharpness）定理**：在 $\mathcal{P}(\text{Fin } 2)$ 中，对任意 $x \in \text{Fin } 2$ 精确取等 $2 \cdot \text{freq}(\mathcal{F}, x) = \lvert\mathcal{F}\rvert = 4$ | `decide +revert` 内核验证 |
 
 ---
 
