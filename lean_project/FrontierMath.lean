@@ -3,4 +3,6 @@ import FrontierMath.WowConjecture84
 import FrontierMath.WowConjecture84Proofs
 import FrontierMath.WowConjecture84Sharpness
 import FrontierMath.WowConjecture40
+import FrontierMath.HaslerA001146
+import FrontierMath.CatchUpGame
 import FrontierMath.Audit
