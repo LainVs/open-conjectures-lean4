@@ -620,6 +620,8 @@ private theorem isPrime_of_bool {p : Nat} (h : isPrimeBool p = true) : IsPrime p
     simp [h0] at hmod
 
 theorem isPrime_11 : IsPrime 11 := isPrime_of_bool (by decide)
+theorem isPrime_13 : IsPrime 13 := isPrime_of_bool (by decide)
+theorem isPrime_17 : IsPrime 17 := isPrime_of_bool (by decide)
 theorem isPrime_19 : IsPrime 19 := isPrime_of_bool (by decide)
 
 /-- Theorem 5: Explicit Hadamard matrices of non-power-of-two orders `12`, `20`, and `24`. -/
@@ -631,5 +633,536 @@ theorem hadamard_order_20 : HadamardExists 20 :=
 
 theorem hadamard_order_24 : HadamardExists 24 :=
   hadamard_mul (by decide : 0 < 12) ⟨hadamard2, hadamard2_valid⟩ hadamard_order_12
+
+/-! ## Part 5: Paley Construction II (`p ≡ 1 (mod 4)`, Order `2(p + 1)`) -/
+
+/-- Symmetric conference matrix `C` of order `p + 1` for `p ≡ 1 (mod 4)`.
+    - `C_{0,0} = 0`, `C_{0,j+1} = 1`, `C_{i+1,0} = 1`
+    - `C_{i+1,j+1} = χ(p, (i - j) mod p)` -/
+def confMat (p : Nat) : IntMat (p + 1)
+  | ⟨0, _⟩, ⟨0, _⟩ => 0
+  | ⟨0, _⟩, ⟨_ + 1, _⟩ => 1
+  | ⟨_ + 1, _⟩, ⟨0, _⟩ => 1
+  | ⟨i + 1, _⟩, ⟨j + 1, _⟩ => chi p ((i + p - j) % p)
+
+theorem confMat_diag {p : Nat} (i : Fin (p + 1)) : confMat p i i = 0 := by
+  rcases i with ⟨_ | i', hi⟩
+  · rfl
+  · simp only [confMat]
+    have hsub : (i' + p - i') % p = 0 := by
+      have : i' + p - i' = p := by omega
+      rw [this, Nat.mod_self]
+    rw [hsub]
+    rfl
+
+theorem confMat_symm {p : Nat} (hp : IsPrime p) (hmod4 : p % 4 = 1)
+    (i j : Fin (p + 1)) : confMat p i j = confMat p j i := by
+  have hodd : p % 2 = 1 := by omega
+  have hpos1 : chi p (p - 1) = 1 := chi_neg_one_of_mod4_eq1 hp hmod4
+  rcases i with ⟨_ | i', hi⟩ <;> rcases j with ⟨_ | j', hj⟩
+  · rfl
+  · rfl
+  · rfl
+  · simp only [confMat]
+    have hmul_neg : ((p - 1) * (j' + p - i')) % p = (i' + p - j') % p := by
+      have h1 : (p - 1) * (j' + p - i') + (j' + p - i') = p * (j' + p - i') := by
+        simp only [Nat.sub_mul, Nat.one_mul]
+        have : j' + p - i' ≤ p * (j' + p - i') := Nat.le_mul_of_pos_left _ (by omega)
+        omega
+      have h2 : ((p - 1) * (j' + p - i') + (j' + p - i')) % p = 0 := by
+        rw [h1, Nat.mul_mod_right]
+      have h3 : ((i' + p - j') + (j' + p - i')) % p = 0 := by
+        have hsum : (i' + p - j') + (j' + p - i') = 2 * p := by omega
+        rw [hsum, Nat.mul_mod_left]
+      rw [Nat.add_mod ((p - 1) * (j' + p - i'))] at h2
+      rw [Nat.add_mod (i' + p - j')] at h3
+      let a := ((p - 1) * (j' + p - i')) % p
+      let b := (i' + p - j') % p
+      let d := (j' + p - i') % p
+      have ha : a < p := Nat.mod_lt _ (by omega)
+      have hb : b < p := Nat.mod_lt _ (by omega)
+      have hd : d < p := Nat.mod_lt _ (by omega)
+      change (a + d) % p = 0 at h2
+      change (b + d) % p = 0 at h3
+      by_cases hd0 : d = 0
+      · rw [hd0, Nat.add_zero, Nat.mod_eq_of_lt ha] at h2
+        rw [hd0, Nat.add_zero, Nat.mod_eq_of_lt hb] at h3
+        exact h2.trans h3.symm
+      · have hge1 : p ≤ a + d := by
+          by_cases hlt : a + d < p
+          · rw [Nat.mod_eq_of_lt hlt] at h2; omega
+          · omega
+        have hge2 : p ≤ b + d := by
+          by_cases hlt : b + d < p
+          · rw [Nat.mod_eq_of_lt hlt] at h3; omega
+          · omega
+        have h1' : a + d = p + (a + d - p) := by omega
+        have h2' : b + d = p + (b + d - p) := by omega
+        rw [h1', Nat.add_mod_left, Nat.mod_eq_of_lt (by omega)] at h2
+        rw [h2', Nat.add_mod_left, Nat.mod_eq_of_lt (by omega)] at h3
+        omega
+    rw [← hmul_neg, chi_mod, chi_mul hp hodd, hpos1, chi_mod]
+    omega
+
+theorem confMat_off_diag_pm_one {p : Nat} (i j : Fin (p + 1)) (hij : i ≠ j) :
+    confMat p i j = 1 ∨ confMat p i j = -1 := by
+  rcases i with ⟨_ | i', hi⟩ <;> rcases j with ⟨_ | j', hj⟩
+  · exact absurd rfl hij
+  · left; rfl
+  · left; rfl
+  · have hij' : i' ≠ j' := fun h => hij (Fin.ext (congrArg Nat.succ h))
+    have hi'p : i' < p := by omega
+    have hj'p : j' < p := by omega
+    have hp_pos : 0 < p := by omega
+    have hnz : (i' + p - j') % p ≠ 0 := mod_diff_ne_zero hi'p hj'p hij'
+    have hlt : (i' + p - j') % p < p := Nat.mod_lt _ hp_pos
+    simp only [confMat, chi, Nat.mod_eq_of_lt hlt]
+    have hbeq : (((i' + p - j') % p == 0) = false) := beq_false_of_ne hnz
+    rw [hbeq]
+    simp only [Bool.false_eq_true, ↓reduceIte]
+    split
+    · exact Or.inl rfl
+    · exact Or.inr rfl
+
+theorem confMat_ortho {p : Nat} (hp : IsPrime p) (hmod4 : p % 4 = 1)
+    (i j : Fin (p + 1)) :
+    rowDot (confMat p) i j = if i = j then (p : Int) else 0 := by
+  have hodd : p % 2 = 1 := by omega
+  have hp_pos : 0 < p := by have := hp.1; omega
+  unfold rowDot
+  rw [sumList_finRange_succ_head]
+  by_cases hij : i = j
+  · subst hij
+    simp only [↓reduceIte]
+    rcases i with ⟨_ | i', hi⟩
+    · have hhead : confMat p ⟨0, hi⟩ ⟨0, Nat.succ_pos p⟩ *
+          confMat p ⟨0, hi⟩ ⟨0, Nat.succ_pos p⟩ = 0 := by simp [confMat]
+      have hbody : sumList ((List.range p).map (fun k =>
+          if hk : k < p then confMat p ⟨0, hi⟩ ⟨k + 1, Nat.succ_lt_succ hk⟩ *
+            confMat p ⟨0, hi⟩ ⟨k + 1, Nat.succ_lt_succ hk⟩ else 0)) =
+          sumList ((List.range p).map (fun _ => (1 : Int))) := by
+        congr 1
+        apply List.map_congr_left
+        intro k hk
+        have hkp : k < p := List.mem_range.mp hk
+        simp [hkp, confMat]
+      rw [hhead, hbody, sumList_map_const, List.length_range]
+      omega
+    · have hhead : confMat p ⟨i' + 1, hi⟩ ⟨0, Nat.succ_pos p⟩ *
+          confMat p ⟨i' + 1, hi⟩ ⟨0, Nat.succ_pos p⟩ = 1 := by simp [confMat]
+      have hbody : sumList ((List.range p).map (fun k =>
+          if hk : k < p then confMat p ⟨i' + 1, hi⟩ ⟨k + 1, Nat.succ_lt_succ hk⟩ *
+            confMat p ⟨i' + 1, hi⟩ ⟨k + 1, Nat.succ_lt_succ hk⟩ else 0)) =
+          sumList ((List.range p).map (fun k => (1 : Int) + (if k == i' then (-1 : Int) else 0))) := by
+        congr 1
+        apply List.map_congr_left
+        intro k hk
+        have hkp : k < p := List.mem_range.mp hk
+        simp only [hkp, ↓reduceDIte, confMat]
+        by_cases hki : k = i'
+        · subst hki
+          have hsub : (k + p - k) % p = 0 := by
+            have : k + p - k = p := by omega
+            rw [this, Nat.mod_self]
+          simp [chi]
+        · have hne : (i' + p - k) % p ≠ 0 := mod_diff_ne_zero (by omega) (by omega) (Ne.symm hki)
+          have hsq : chi p ((i' + p - k) % p) * chi p ((i' + p - k) % p) = 1 := by
+            simp only [chi, Nat.mod_eq_of_lt (Nat.mod_lt _ hp_pos), beq_false_of_ne hne,
+                       Bool.false_eq_true, ↓reduceIte]
+            split <;> decide
+          simp [beq_false_of_ne hki, hsq]
+      rw [hhead, hbody, sumList_map_add, sumList_map_const, List.length_range,
+          sumList_ite_eq_single p i' (by omega)]
+      omega
+  · simp only [hij, ↓reduceIte]
+    rcases i with ⟨_ | i', hi⟩ <;> rcases j with ⟨_ | j', hj⟩
+    · exact absurd rfl hij
+    · have hhead : confMat p ⟨0, hi⟩ ⟨0, Nat.succ_pos p⟩ *
+          confMat p ⟨j' + 1, hj⟩ ⟨0, Nat.succ_pos p⟩ = 0 := by simp [confMat]
+      rw [hhead]
+      let f : Nat → Int := fun k => chi p ((k + p - j') % p)
+      have hbody : sumList ((List.range p).map (fun k =>
+          if hk : k < p then confMat p ⟨0, hi⟩ ⟨k + 1, Nat.succ_lt_succ hk⟩ *
+            confMat p ⟨j' + 1, hj⟩ ⟨k + 1, Nat.succ_lt_succ hk⟩ else 0)) =
+          sumList ((List.range p).map f) := by
+        congr 1
+        apply List.map_congr_left
+        intro k hk
+        have hkp : k < p := List.mem_range.mp hk
+        have hsym := confMat_symm hp hmod4 ⟨j' + 1, hj⟩ ⟨k + 1, Nat.succ_lt_succ hkp⟩
+        simp only [hkp, ↓reduceDIte, confMat, Int.one_mul, f] at hsym ⊢
+        exact hsym
+      rw [hbody]
+      have hbij := sumList_map_bij (chi p) List.nodup_range List.nodup_range rfl
+        (fun k => (k + p - j') % p)
+        (fun k _ => List.mem_range.mpr (Nat.mod_lt _ hp_pos))
+        (shift_bij_range p j' (by omega))
+      change 0 + sumList ((List.range p).map (fun k => chi p ((k + p - j') % p))) = 0
+      rw [hbij, sum_chi_zero hp hodd]
+      omega
+    · have hhead : confMat p ⟨i' + 1, hi⟩ ⟨0, Nat.succ_pos p⟩ *
+          confMat p ⟨0, hj⟩ ⟨0, Nat.succ_pos p⟩ = 0 := by simp [confMat]
+      rw [hhead]
+      let f : Nat → Int := fun k => chi p ((k + p - i') % p)
+      have hbody : sumList ((List.range p).map (fun k =>
+          if hk : k < p then confMat p ⟨i' + 1, hi⟩ ⟨k + 1, Nat.succ_lt_succ hk⟩ *
+            confMat p ⟨0, hj⟩ ⟨k + 1, Nat.succ_lt_succ hk⟩ else 0)) =
+          sumList ((List.range p).map f) := by
+        congr 1
+        apply List.map_congr_left
+        intro k hk
+        have hkp : k < p := List.mem_range.mp hk
+        have hsym := confMat_symm hp hmod4 ⟨i' + 1, hi⟩ ⟨k + 1, Nat.succ_lt_succ hkp⟩
+        simp only [hkp, ↓reduceDIte, confMat, Int.mul_one, f] at hsym ⊢
+        exact hsym
+      rw [hbody]
+      have hbij := sumList_map_bij (chi p) List.nodup_range List.nodup_range rfl
+        (fun k => (k + p - i') % p)
+        (fun k _ => List.mem_range.mpr (Nat.mod_lt _ hp_pos))
+        (shift_bij_range p i' (by omega))
+      change 0 + sumList ((List.range p).map (fun k => chi p ((k + p - i') % p))) = 0
+      rw [hbij, sum_chi_zero hp hodd]
+      omega
+    · have hij' : i' ≠ j' := fun h => hij (Fin.ext (congrArg Nat.succ h))
+      have hhead : confMat p ⟨i' + 1, hi⟩ ⟨0, Nat.succ_pos p⟩ *
+          confMat p ⟨j' + 1, hj⟩ ⟨0, Nat.succ_pos p⟩ = 1 := by simp [confMat]
+      rw [hhead]
+      let c := (i' + p - j') % p
+      have hc : c % p ≠ 0 := by
+        dsimp only [c]; rw [Nat.mod_mod]
+        exact mod_diff_ne_zero (by omega) (by omega) hij'
+      let f : Nat → Nat := fun k => (k + p - i') % p
+      have hbody : sumList ((List.range p).map (fun k =>
+          if hk : k < p then confMat p ⟨i' + 1, hi⟩ ⟨k + 1, Nat.succ_lt_succ hk⟩ *
+            confMat p ⟨j' + 1, hj⟩ ⟨k + 1, Nat.succ_lt_succ hk⟩ else 0)) =
+          sumList ((List.range p).map (fun k => chi p (f k) * chi p (f k + c))) := by
+        congr 1
+        apply List.map_congr_left
+        intro k hk
+        have hkp : k < p := List.mem_range.mp hk
+        simp only [hkp, ↓reduceDIte, confMat]
+        have hsym1 : chi p ((i' + p - k) % p) = chi p ((k + p - i') % p) := by
+          have := confMat_symm hp hmod4 ⟨i' + 1, hi⟩ ⟨k + 1, Nat.succ_lt_succ hkp⟩
+          simpa [confMat] using this
+        have hsym2 : chi p ((j' + p - k) % p) = chi p ((k + p - j') % p) := by
+          have := confMat_symm hp hmod4 ⟨j' + 1, hj⟩ ⟨k + 1, Nat.succ_lt_succ hkp⟩
+          simpa [confMat] using this
+        rw [hsym1, hsym2]
+        dsimp only [f, c]
+        rw [chi_mod p (k + p - i')]
+        have hmod_eq : ((k + p - i') % p + (i' + p - j') % p) % p = (k + p - j') % p := by
+          rw [← Nat.add_mod]
+          have hsum : (k + p - i') + (i' + p - j') = p + (k + p - j') := by omega
+          rw [hsum, Nat.add_mod_left]
+        rw [← chi_mod p ((k + p - i') % p + (i' + p - j') % p), hmod_eq, chi_mod]
+      rw [hbody]
+      have hbij := sumList_map_bij (fun x => chi p x * chi p (x + c))
+        List.nodup_range List.nodup_range rfl f
+        (fun k _ => List.mem_range.mpr (Nat.mod_lt _ hp_pos))
+        (shift_bij_range p i' (by omega))
+      rw [hbij, jacobsthal_sum hp hodd hc]
+      omega
+
+private def paleyD (a b : Nat) : Int := if a == 0 && b == 0 then 1 else -1
+private def paleyB (a b : Nat) : Int := if a == 1 && b == 1 then -1 else 1
+
+/-- Paley Construction II matrix of order `2(p + 1)` for `p ≡ 1 (mod 4)`.
+    Replaces `0` with `[[1, -1], [-1, -1]]` and `±1` with `±[[1, 1], [1, -1]]`. -/
+def paleyMat2 (p : Nat) : IntMat ((p + 1) * 2) :=
+  fun i j =>
+    let u : Fin (p + 1) := ⟨i.val / 2, Nat.div_lt_of_lt_mul (Nat.mul_comm (p + 1) 2 ▸ i.isLt)⟩
+    let v : Fin (p + 1) := ⟨j.val / 2, Nat.div_lt_of_lt_mul (Nat.mul_comm (p + 1) 2 ▸ j.isLt)⟩
+    if u == v then paleyD (i.val % 2) (j.val % 2)
+    else confMat p u v * paleyB (i.val % 2) (j.val % 2)
+
+private theorem sumFinInt_mul_two :
+    ∀ (m : Nat) (f : Fin (m * 2) → Int),
+      sumFinInt (m * 2) f =
+        sumFinInt m (fun w =>
+          f ⟨w.val * 2, by omega⟩ + f ⟨w.val * 2 + 1, by omega⟩)
+  | 0, _ => by simp [sumFinInt]
+  | r + 1, f => by
+    have hmul : (r + 1) * 2 = r * 2 + 2 := Nat.succ_mul r 2
+    rw [sumFinInt_cast hmul, sumFinInt_add_split (r * 2) 2]
+    have ih := sumFinInt_mul_two r (fun k => f ⟨k.val, by omega⟩)
+    have hfirst : sumFinInt (r * 2) (fun i => f ⟨i.val, hmul.symm ▸ Nat.lt_add_right 2 i.isLt⟩) =
+        sumFinInt r (fun w =>
+          f ⟨w.val * 2, by omega⟩ + f ⟨w.val * 2 + 1, by omega⟩) := ih
+    have hsecond : sumFinInt 2 (fun t => f ⟨r * 2 + t.val, hmul.symm ▸ Nat.add_lt_add_left t.isLt (r * 2)⟩) =
+        f ⟨r * 2, by omega⟩ + f ⟨r * 2 + 1, by omega⟩ := by
+      simp [sumFinInt, Int.zero_add]
+    change _ + _ = _
+    rw [hfirst, hsecond]
+    rfl
+
+private theorem sumFinInt_congr {n : Nat} {f g : Fin n → Int} (h : ∀ i, f i = g i) :
+    sumFinInt n f = sumFinInt n g := by
+  induction n with
+  | zero => rfl
+  | succ k ih =>
+    simp only [sumFinInt]
+    rw [ih (fun i => h ⟨i.val, Nat.lt_succ_of_lt i.isLt⟩), h]
+
+private theorem sumFinInt_add_const_at {n : Nat} (u : Fin n) (c : Int) (f : Fin n → Int) :
+    sumFinInt n (fun w => if w = u then f w + c else f w) = sumFinInt n f + c := by
+  induction n with
+  | zero => exact Fin.elim0 u
+  | succ k ih =>
+    simp only [sumFinInt]
+    by_cases hu : u.val = k
+    · have hueq : (⟨k, Nat.lt_succ_self k⟩ : Fin (k + 1)) = u := Fin.ext hu.symm
+      have hne : ∀ w : Fin k, (⟨w.val, Nat.lt_succ_of_lt w.isLt⟩ : Fin (k + 1)) ≠ u := by
+        intro w hw
+        have : w.val = u.val := congrArg Fin.val hw
+        omega
+      have hcongr0 : (fun w : Fin k => if (⟨w.val, Nat.lt_succ_of_lt w.isLt⟩ : Fin (k + 1)) = u
+          then f ⟨w.val, Nat.lt_succ_of_lt w.isLt⟩ + c
+          else f ⟨w.val, Nat.lt_succ_of_lt w.isLt⟩) =
+          (fun w : Fin k => f ⟨w.val, Nat.lt_succ_of_lt w.isLt⟩) := by
+        funext w; simp [hne w]
+      have h1 : (if (⟨k, Nat.lt_succ_self k⟩ : Fin (k + 1)) = u
+          then f ⟨k, Nat.lt_succ_self k⟩ + c
+          else f ⟨k, Nat.lt_succ_self k⟩) = f ⟨k, Nat.lt_succ_self k⟩ + c := by simp [hueq]
+      rw [hcongr0, h1]
+      omega
+    · have hlt : u.val < k := by omega
+      have hne : (⟨k, Nat.lt_succ_self k⟩ : Fin (k + 1)) ≠ u := by
+        intro hw
+        have : k = u.val := congrArg Fin.val hw
+        omega
+      have ih' := ih ⟨u.val, hlt⟩ (fun w => f ⟨w.val, Nat.lt_succ_of_lt w.isLt⟩)
+      have hcongr : (fun w : Fin k => if (⟨w.val, Nat.lt_succ_of_lt w.isLt⟩ : Fin (k + 1)) = u
+          then f ⟨w.val, Nat.lt_succ_of_lt w.isLt⟩ + c
+          else f ⟨w.val, Nat.lt_succ_of_lt w.isLt⟩) =
+          (fun w : Fin k => if w = ⟨u.val, hlt⟩
+          then f ⟨w.val, Nat.lt_succ_of_lt w.isLt⟩ + c
+          else f ⟨w.val, Nat.lt_succ_of_lt w.isLt⟩) := by
+        funext w
+        by_cases hw : w = ⟨u.val, hlt⟩
+        · have h1 : (⟨w.val, Nat.lt_succ_of_lt w.isLt⟩ : Fin (k + 1)) = u := by
+            have : w.val = u.val := congrArg Fin.val hw
+            exact Fin.ext this
+          simp [hw]
+        · have h1 : (⟨w.val, Nat.lt_succ_of_lt w.isLt⟩ : Fin (k + 1)) ≠ u := by
+            intro heq
+            have : w.val = u.val := congrArg Fin.val heq
+            exact hw (Fin.ext this)
+          by_cases h : (⟨w.val, Nat.lt_succ_of_lt w.isLt⟩ : Fin (k + 1)) = u
+          · exact absurd h h1
+          · simp [h, hw]
+      have h2 : (if (⟨k, Nat.lt_succ_self k⟩ : Fin (k + 1)) = u
+          then f ⟨k, Nat.lt_succ_self k⟩ + c
+          else f ⟨k, Nat.lt_succ_self k⟩) = f ⟨k, Nat.lt_succ_self k⟩ := by simp [hne]
+      rw [hcongr, ih', h2]
+      omega
+
+private theorem paleyD_ortho (a b : Fin 2) :
+    paleyD a.val 0 * paleyD b.val 0 + paleyD a.val 1 * paleyD b.val 1 =
+      if a.val = b.val then 2 else 0 := by
+  revert a b; decide
+
+private theorem paleyB_ortho (a b : Fin 2) :
+    paleyB a.val 0 * paleyB b.val 0 + paleyB a.val 1 * paleyB b.val 1 =
+      if a.val = b.val then 2 else 0 := by
+  revert a b; decide
+
+private theorem paleyDB_anti (a b : Fin 2) :
+    (paleyD a.val 0 * paleyB b.val 0 + paleyD a.val 1 * paleyB b.val 1) +
+      (paleyB a.val 0 * paleyD b.val 0 + paleyB a.val 1 * paleyD b.val 1) = 0 := by
+  revert a b; decide
+
+/-- Theorem 6 (Paley Construction II, 1933): For every prime `p ≡ 1 (mod 4)`,
+    `paleyMat2 p` is a Hadamard matrix of order `2(p + 1)`. -/
+theorem hadamard_paley_type2 {p : Nat} (hp : IsPrime p) (hmod4 : p % 4 = 1) :
+    IsHadamard ((p + 1) * 2) (paleyMat2 p) := by
+  refine ⟨?_, ?_⟩
+  · intro i j
+    simp only [paleyMat2]
+    split
+    · simp only [paleyD]
+      split
+      · exact Or.inl rfl
+      · exact Or.inr rfl
+    · rename_i huv
+      have hne : (⟨i.val / 2, Nat.div_lt_of_lt_mul (Nat.mul_comm (p + 1) 2 ▸ i.isLt)⟩ : Fin (p + 1)) ≠
+          ⟨j.val / 2, Nat.div_lt_of_lt_mul (Nat.mul_comm (p + 1) 2 ▸ j.isLt)⟩ := by
+        intro h
+        exact huv (beq_iff_eq.mpr h)
+      rcases confMat_off_diag_pm_one _ _ hne with h1 | h1
+      · rw [h1]; simp only [paleyB]; split; exact Or.inr rfl; exact Or.inl rfl
+      · rw [h1]; simp only [paleyB]; split; exact Or.inl rfl; exact Or.inr rfl
+  · have hdot : ∀ i j : Fin ((p + 1) * 2),
+        rowDot (paleyMat2 p) i j = if i = j then ((p + 1) * 2 : Int) else 0 := by
+      intro i j
+      unfold rowDot
+      rw [sumList_finRange_eq_sumFinInt, sumFinInt_mul_two]
+      let u : Fin (p + 1) := ⟨i.val / 2, Nat.div_lt_of_lt_mul (Nat.mul_comm (p + 1) 2 ▸ i.isLt)⟩
+      let v : Fin (p + 1) := ⟨j.val / 2, Nat.div_lt_of_lt_mul (Nat.mul_comm (p + 1) 2 ▸ j.isLt)⟩
+      let a := i.val % 2
+      let b := j.val % 2
+      have ha : a < 2 := Nat.mod_lt _ (by decide)
+      have hb : b < 2 := Nat.mod_lt _ (by decide)
+      have hdiv0 : ∀ w : Fin (p + 1), (w.val * 2) / 2 = w.val := fun w => by omega
+      have hdiv1 : ∀ w : Fin (p + 1), (w.val * 2 + 1) / 2 = w.val := fun w => by omega
+      have hmod0 : ∀ w : Fin (p + 1), (w.val * 2) % 2 = 0 := fun w => by omega
+      have hmod1 : ∀ w : Fin (p + 1), (w.val * 2 + 1) % 2 = 1 := fun w => by omega
+      have horthoC := confMat_ortho hp hmod4 u v
+      unfold rowDot at horthoC
+      rw [sumList_finRange_eq_sumFinInt] at horthoC
+      by_cases huv : u = v
+      · have hterm : ∀ w : Fin (p + 1),
+            paleyMat2 p i ⟨w.val * 2, by omega⟩ * paleyMat2 p j ⟨w.val * 2, by omega⟩ +
+            paleyMat2 p i ⟨w.val * 2 + 1, by omega⟩ * paleyMat2 p j ⟨w.val * 2 + 1, by omega⟩ =
+            if w = u then (if a = b then 2 else 0)
+            else (confMat p u w * confMat p u w) * (if a = b then 2 else 0) := by
+          intro w
+          simp only [paleyMat2, hdiv0 w, hdiv1 w, hmod0 w, hmod1 w]
+          change (if u == w then paleyD a 0 else confMat p u w * paleyB a 0) *
+                 (if v == w then paleyD b 0 else confMat p v w * paleyB b 0) +
+                 (if u == w then paleyD a 1 else confMat p u w * paleyB a 1) *
+                 (if v == w then paleyD b 1 else confMat p v w * paleyB b 1) = _
+          rw [← huv]
+          by_cases hwu : w = u
+          · subst hwu
+            have huu : (u == u) = true := beq_iff_eq.mpr rfl
+            simp only [huu, ↓reduceIte]
+            exact paleyD_ortho ⟨a, ha⟩ ⟨b, hb⟩
+          · have huw : (u == w) = false := beq_false_of_ne (Ne.symm hwu)
+            simp only [hwu, huw, Bool.false_eq_true, ↓reduceIte]
+            have hfact : (confMat p u w * paleyB a 0) * (confMat p u w * paleyB b 0) +
+                (confMat p u w * paleyB a 1) * (confMat p u w * paleyB b 1) =
+                (confMat p u w * confMat p u w) * (paleyB a 0 * paleyB b 0 + paleyB a 1 * paleyB b 1) := by
+              rw [int_mul4_swap (confMat p u w), int_mul4_swap (confMat p u w) (paleyB a 1), ← Int.mul_add]
+            rw [hfact]
+            exact congrArg ((confMat p u w * confMat p u w) * ·) (paleyB_ortho ⟨a, ha⟩ ⟨b, hb⟩)
+        rw [sumFinInt_congr hterm]
+        by_cases hab : a = b
+        · have hij : i = j := by
+            apply Fin.ext
+            have hi_eq : i.val = 2 * u.val + a := (Nat.div_add_mod i.val 2).symm
+            have hj_eq : j.val = 2 * v.val + b := (Nat.div_add_mod j.val 2).symm
+            have huv_val : u.val = v.val := congrArg Fin.val huv
+            omega
+          simp only [hij, hab, ↓reduceIte]
+          have hdiag0 : confMat p u u * confMat p u u = 0 := by rw [confMat_diag]; rfl
+          have hsplit : (fun w : Fin (p + 1) =>
+              if w = u then (2 : Int) else (confMat p u w * confMat p u w) * 2) =
+              (fun w : Fin (p + 1) =>
+                if w = u then (confMat p u w * confMat p u w) * 2 + 2
+                else (confMat p u w * confMat p u w) * 2) := by
+            funext w
+            by_cases hwu : w = u
+            · subst hwu; simp [hdiag0]
+            · simp [hwu]
+          rw [hsplit, sumFinInt_add_const_at u 2]
+          have hmul2 : sumFinInt (p + 1) (fun w => (confMat p u w * confMat p u w) * 2) =
+              sumFinInt (p + 1) (fun w => confMat p u w * confMat p u w) * 2 := by
+            rw [sumFinInt_congr (fun w => Int.mul_comm _ 2), sumFinInt_mul_left, Int.mul_comm]
+          rw [hmul2]
+          rw [← huv] at horthoC
+          rw [horthoC]
+          simp only [↓reduceIte]
+          omega
+        · have hij : i ≠ j := fun h => hab (by simp [a, b, h])
+          simp only [hij, hab, ↓reduceIte]
+          have h0 : (fun w : Fin (p + 1) =>
+              if w = u then (0 : Int) else (confMat p u w * confMat p u w) * 0) =
+              (fun _ => (0 : Int)) := by
+            funext w; split <;> simp
+          rw [h0]
+          induction (p + 1) with
+          | zero => rfl
+          | succ k ih => simp [sumFinInt, ih]
+      · have hij : i ≠ j := fun h => huv (by simp [u, v, h])
+        simp only [hij, ↓reduceIte]
+        have hterm : ∀ w : Fin (p + 1),
+            paleyMat2 p i ⟨w.val * 2, by omega⟩ * paleyMat2 p j ⟨w.val * 2, by omega⟩ +
+            paleyMat2 p i ⟨w.val * 2 + 1, by omega⟩ * paleyMat2 p j ⟨w.val * 2 + 1, by omega⟩ =
+            if w = u then confMat p u v * (paleyD a 0 * paleyB b 0 + paleyD a 1 * paleyB b 1)
+            else if w = v then confMat p u v * (paleyB a 0 * paleyD b 0 + paleyB a 1 * paleyD b 1)
+            else (confMat p u w * confMat p v w) * (if a = b then 2 else 0) := by
+          intro w
+          simp only [paleyMat2, hdiv0 w, hdiv1 w, hmod0 w, hmod1 w]
+          change (if u == w then paleyD a 0 else confMat p u w * paleyB a 0) *
+                 (if v == w then paleyD b 0 else confMat p v w * paleyB b 0) +
+                 (if u == w then paleyD a 1 else confMat p u w * paleyB a 1) *
+                 (if v == w then paleyD b 1 else confMat p v w * paleyB b 1) = _
+          by_cases hwu : w = u
+          · subst hwu
+            have huu : (u == u) = true := beq_iff_eq.mpr rfl
+            have hvu : (v == u) = false := beq_false_of_ne (Ne.symm huv)
+            simp only [huu, hvu, ↓reduceIte, Bool.false_eq_true]
+            rw [confMat_symm hp hmod4 v u]
+            rw [← Int.mul_assoc (paleyD a 0), Int.mul_comm (paleyD a 0) (confMat p u v), Int.mul_assoc]
+            rw [← Int.mul_assoc (paleyD a 1), Int.mul_comm (paleyD a 1) (confMat p u v), Int.mul_assoc]
+            rw [← Int.mul_add]
+          · by_cases hwv : w = v
+            · subst hwv
+              have huv' : (u == v) = false := beq_false_of_ne huv
+              have hvv : (v == v) = true := beq_iff_eq.mpr rfl
+              simp only [hwu, huv', hvv, Bool.false_eq_true, ↓reduceIte]
+              rw [Int.mul_assoc, Int.mul_assoc, ← Int.mul_add]
+            · have huw : (u == w) = false := beq_false_of_ne (Ne.symm hwu)
+              have hvw : (v == w) = false := beq_false_of_ne (Ne.symm hwv)
+              simp only [hwu, hwv, huw, hvw, Bool.false_eq_true, ↓reduceIte]
+              have hfact : (confMat p u w * paleyB a 0) * (confMat p v w * paleyB b 0) +
+                  (confMat p u w * paleyB a 1) * (confMat p v w * paleyB b 1) =
+                  (confMat p u w * confMat p v w) * (paleyB a 0 * paleyB b 0 + paleyB a 1 * paleyB b 1) := by
+                rw [int_mul4_swap (confMat p u w), int_mul4_swap (confMat p u w) (paleyB a 1), ← Int.mul_add]
+              rw [hfact]
+              exact congrArg ((confMat p u w * confMat p v w) * ·) (paleyB_ortho ⟨a, ha⟩ ⟨b, hb⟩)
+        rw [sumFinInt_congr hterm]
+        let g : Fin (p + 1) → Int := fun w => (confMat p u w * confMat p v w) * (if a = b then 2 else 0)
+        have hdiag_u : g u = 0 := by simp [g, confMat_diag]
+        have hdiag_v : g v = 0 := by simp [g, confMat_diag]
+        let c1 := confMat p u v * (paleyD a 0 * paleyB b 0 + paleyD a 1 * paleyB b 1)
+        let c2 := confMat p u v * (paleyB a 0 * paleyD b 0 + paleyB a 1 * paleyD b 1)
+        have hanti := paleyDB_anti ⟨a, ha⟩ ⟨b, hb⟩
+        have hc_sum : c1 + c2 = 0 := by
+          dsimp only [c1, c2]
+          rw [← Int.mul_add]
+          change confMat p u v * ((paleyD a 0 * paleyB b 0 + paleyD a 1 * paleyB b 1) +
+            (paleyB a 0 * paleyD b 0 + paleyB a 1 * paleyD b 1)) = 0
+          rw [hanti, Int.mul_zero]
+        have hrewrite : (fun w : Fin (p + 1) =>
+            if w = u then c1 else if w = v then c2 else g w) =
+            (fun w : Fin (p + 1) =>
+              if w = u then (if w = v then g w + c2 else g w) + c1
+              else (if w = v then g w + c2 else g w)) := by
+          funext w
+          by_cases hwu : w = u
+          · subst hwu
+            simp [huv, hdiag_u]
+          · by_cases hwv : w = v
+            · subst hwv
+              simp [Ne.symm huv, hdiag_v]
+            · simp [hwu, hwv]
+        rw [hrewrite, sumFinInt_add_const_at u c1, sumFinInt_add_const_at v c2]
+        have hsum_g : sumFinInt (p + 1) g = 0 := by
+          dsimp only [g]
+          rw [sumFinInt_congr (fun w => Int.mul_comm _ (if a = b then (2 : Int) else 0)),
+              sumFinInt_mul_left, horthoC]
+          simp [huv]
+        rw [hsum_g]
+        omega
+    exact ⟨fun i => by simpa using hdot i i, fun i j hij => by simpa [hij] using hdot i j⟩
+
+/-- Explicit Hadamard matrices of orders `28` (`p = 13`) and `36` (`p = 17`) via Paley II. -/
+theorem hadamard_order_28 : HadamardExists 28 :=
+  ⟨paleyMat2 13, hadamard_paley_type2 isPrime_13 (by decide)⟩
+
+theorem hadamard_order_36 : HadamardExists 36 :=
+  ⟨paleyMat2 17, hadamard_paley_type2 isPrime_17 (by decide)⟩
+
+/-- Theorem 7 (Complete Paley 1933 Odd-Prime Theorem): For every odd prime `p`,
+    a Hadamard matrix of order `2(p + 1)` exists (`p ≡ 3 mod 4` gives `p + 1` via Paley I
+    and `2(p + 1)` via Sylvester Kronecker; `p ≡ 1 mod 4` gives `2(p + 1)` via Paley II). -/
+theorem hadamard_paley_all_odd_primes {p : Nat} (hp : IsPrime p) (hodd : p % 2 = 1) :
+    HadamardExists ((p + 1) * 2) := by
+  have hmod4 : p % 4 = 1 ∨ p % 4 = 3 := by omega
+  rcases hmod4 with h1 | h3
+  · exact ⟨paleyMat2 p, hadamard_paley_type2 hp h1⟩
+  · have hP1 : HadamardExists (p + 1) := ⟨paleyMat p, hadamard_paley_type1 hp h3⟩
+    exact hadamard_mul (by decide : 0 < 2) hP1 ⟨hadamard2, hadamard2_valid⟩
 
 end HadamardConjecture

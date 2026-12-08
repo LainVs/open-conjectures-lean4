@@ -9,6 +9,7 @@ import FrontierMath.CernyConjecture
 import FrontierMath.FiniteFieldChar
 import FrontierMath.HadamardConjecture
 import FrontierMath.RamseyPaley
+import FrontierMath.ZeroSumEGZ
 
 -- Audit of WOWII Conjecture 84 Theorems (Graph Theory)
 #print axioms WowConjecture84.tree_ge_diam_add_one
@@ -98,6 +99,11 @@ import FrontierMath.RamseyPaley
 #print axioms HadamardConjecture.hadamard_order_12
 #print axioms HadamardConjecture.hadamard_order_20
 #print axioms HadamardConjecture.hadamard_order_24
+#print axioms HadamardConjecture.confMat_ortho
+#print axioms HadamardConjecture.hadamard_paley_type2
+#print axioms HadamardConjecture.hadamard_order_28
+#print axioms HadamardConjecture.hadamard_order_36
+#print axioms HadamardConjecture.hadamard_paley_all_odd_primes
 
 -- Audit of Ramsey Theory & Paley Strongly Regular Graph Theorems
 #print axioms RamseyPaley.paleyGraph_regular
@@ -108,3 +114,10 @@ import FrontierMath.RamseyPaley
 #print axioms RamseyPaley.ramsey_parity_bound
 #print axioms RamseyPaley.ramsey_3_3_exact
 #print axioms RamseyPaley.ramsey_4_4_exact
+
+-- Audit of Additive Combinatorics & Zero-Sum Theory (Cauchy-Davenport & Full EGZ)
+#print axioms ZeroSumEGZ.cauchy_davenport
+#print axioms ZeroSumEGZ.egz_prime
+#print axioms ZeroSumEGZ.egz_mul
+#print axioms ZeroSumEGZ.erdos_ginzburg_ziv
+#print axioms ZeroSumEGZ.egz_sharp

@@ -12,4 +12,5 @@ import FrontierMath.CernyConjecture
 import FrontierMath.FiniteFieldChar
 import FrontierMath.HadamardConjecture
 import FrontierMath.RamseyPaley
+import FrontierMath.ZeroSumEGZ
 import FrontierMath.Audit
