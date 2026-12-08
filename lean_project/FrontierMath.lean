@@ -17,4 +17,5 @@ import FrontierMath.ExtremalSetTheory
 import FrontierMath.ChevalleyWarning
 import FrontierMath.GiugaConjecture
 import FrontierMath.RyserLatinSquares
+import FrontierMath.LehmerTotient
 import FrontierMath.Audit

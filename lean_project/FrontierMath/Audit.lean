@@ -14,6 +14,7 @@ import FrontierMath.ExtremalSetTheory
 import FrontierMath.ChevalleyWarning
 import FrontierMath.GiugaConjecture
 import FrontierMath.RyserLatinSquares
+import FrontierMath.LehmerTotient
 
 -- Audit of WOWII Conjecture 84 Theorems (Graph Theory)
 #print axioms WowConjecture84.tree_ge_diam_add_one
@@ -169,3 +170,14 @@ import FrontierMath.RyserLatinSquares
 #print axioms RyserLatinSquares.ryser_order_3
 #print axioms RyserLatinSquares.abelian_group_odd_transversal
 #print axioms RyserLatinSquares.latin_greedy_partial_transversal
+
+-- Domain 15: Lehmer's Totient Problem (OPEN, 1932)
+#print axioms LehmerTotient.totient_prime
+#print axioms LehmerTotient.totient_prime_pow
+#print axioms LehmerTotient.totient_mul_coprime
+#print axioms LehmerTotient.lehmer_counterexample_squarefree
+#print axioms LehmerTotient.lehmer_counterexample_odd
+#print axioms LehmerTotient.lehmer_counterexample_carmichael
+#print axioms LehmerTotient.lehmer_no_congruent_one_mod_p
+#print axioms LehmerTotient.lehmer_min_four_prime_factors
+#print axioms LehmerTotient.lehmer_min_seven_prime_factors_of_not_dvd_3
