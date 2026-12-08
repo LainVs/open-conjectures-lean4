@@ -12,6 +12,7 @@ import FrontierMath.RamseyPaley
 import FrontierMath.ZeroSumEGZ
 import FrontierMath.ExtremalSetTheory
 import FrontierMath.ChevalleyWarning
+import FrontierMath.GiugaConjecture
 
 -- Audit of WOWII Conjecture 84 Theorems (Graph Theory)
 #print axioms WowConjecture84.tree_ge_diam_add_one
@@ -145,3 +146,14 @@ import FrontierMath.ChevalleyWarning
 #print axioms ChevalleyWarning.chevalley_warning_sharp
 #print axioms ChevalleyWarning.olson_zero_sum
 #print axioms ChevalleyWarning.olson_sharp
+
+-- Audit of Giuga's Conjecture (OPEN, 1950)
+#print axioms GiugaConjecture.giuga_prime_forward
+#print axioms GiugaConjecture.giuga_counterexample_squarefree
+#print axioms GiugaConjecture.giuga_counterexample_p_sub_one_dvd
+#print axioms GiugaConjecture.giuga_counterexample_p_dvd_quot_sub_one
+#print axioms GiugaConjecture.giuga_counterexample_odd
+#print axioms GiugaConjecture.giuga_composite_iff_giuga_carmichael
+#print axioms GiugaConjecture.giuga_reciprocal_sum_gt_one
+#print axioms GiugaConjecture.giuga_min_nine_prime_factors
+#print axioms GiugaConjecture.giuga_counterexample_gt_3billion
