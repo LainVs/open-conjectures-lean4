@@ -5,7 +5,7 @@
 [![Standard Axioms Only](https://img.shields.io/badge/Axioms-Standard%20Only-success.svg)](#verification--axiom-audit)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-lightgrey.svg)](https://www.apache.org/licenses/LICENSE-2.0)
 
-> **Self-contained, zero-`sorry` Lean 4 formalizations and human-readable proofs for active open conjectures and foundational theorems across 18 domains: Graph Theory, Number Theory, Combinatorial Game Theory, Extremal Set Theory (Linear Algebra Method), Quantum Information Theory, Diophantine Equations, Automata Theory, Algebraic Combinatorics, Ramsey Theory, Additive Combinatorics (Zero-Sum Theory), Polynomial Method over Finite Fields, Giuga's Conjecture, Ryser's Conjecture on Latin Squares, Lehmer's Totient Problem, Odd Perfect Numbers Conjecture, The Lonely Runner Conjecture, and Erdős–Moser Conjecture.**  
+> **Self-contained, zero-`sorry` Lean 4 formalizations and human-readable proofs for active open conjectures and foundational theorems across 19 domains: Graph Theory, Number Theory, Combinatorial Game Theory, Extremal Set Theory (Linear Algebra Method), Quantum Information Theory, Diophantine Equations, Automata Theory, Algebraic Combinatorics, Ramsey Theory, Additive Combinatorics (Zero-Sum Theory), Polynomial Method over Finite Fields, Giuga's Conjecture, Ryser's Conjecture on Latin Squares, Lehmer's Totient Problem, Odd Perfect Numbers Conjecture, The Lonely Runner Conjecture, Erdős–Moser Conjecture, and Brocard's Problem.**  
 > 本仓库针对多领域至今仍未解决（OPEN）的数学、理论物理与理论计算机科学前沿猜想，提供**零 `sorry`、纯 Lean 4.36.0 核心库自包含形式化证明**（无需拉取庞大 Mathlib 编译缓存）、Python 计算探索脚本及完整的人类可读自然语言解析报告。
 
 ---
@@ -33,6 +33,7 @@
 | **Odd Perfect Numbers Conjecture**<br>(Antiquity) | 初等数论 / 约数和与乘性结构 | **OPEN** | 从零证明 $\sigma$ 乘性与 Euclid 偶完全数定理、Euler 结构定理（ $n=p^\alpha m^2,\; p\equiv\alpha\equiv 1\pmod 4$ ）、 $n\equiv 1\pmod 4$ 、丰度障碍 $105 \nmid n$ 、无条件 $\omega(n)\ge 4$ 下界（含排除 $3^a 5^b 11^c$ 与 $3^a 5^b 13^c$ ）及 $3\nmid n$ 时 $\omega(n)\ge 7$ | [`OddPerfect.lean`](lean_project/FrontierMath/OddPerfect.lean) | [`ODD_PERFECT_REPORT.md`](docs/ODD_PERFECT_REPORT.md) |
 | **The Lonely Runner Conjecture**<br>(Wills, 1967 / Cusick, 1973) | 丢番图逼近 / 组合数论 | **OPEN** | 算术化有理时刻模型与伸缩不变性，证明 $k=1,2$ 完整定理、 $(k+1)\nmid v$ 充分性、一般 $k\ge 2$ 稀疏/间隙（Lacunary $2kv_i \le (k-1)v_{i+1}$ 与 $3v_i \le v_{i+1}$ ）全定理、素数筛与鸽巢法证明任意速度列万有下界 $\frac{1}{2k}$ 及 $\frac{1}{k+1}$ 不可改进紧性 | [`LonelyRunner.lean`](lean_project/FrontierMath/LonelyRunner.lean) | [`LONELY_RUNNER_REPORT.md`](docs/LONELY_RUNNER_REPORT.md) |
 | **Erdős–Moser Conjecture**<br>(Erdős–Moser, 1953) | 丢番图方程 / 幂和与同余障碍 | **OPEN** | 证明 $k=1$ 唯一性 $(3,1)$、 $k=2,3$ 与全奇数指数 $k$ 排除、Moser 下界 $k+2 \le m$ 与多项式上界、模 $16$ / 模 $9$ 障碍，并跨领域迁移 `ChevalleyWarning.sum_pow_mod_p` 证明 $p\mid m\pm 1 \implies (p-1)\mid k$ 与平方整除强障碍 | [`ErdosMoser.lean`](lean_project/FrontierMath/ErdosMoser.lean) | [`ERDOS_MOSER_REPORT.md`](docs/ERDOS_MOSER_REPORT.md) |
+| **Brocard's Problem**<br>(Brocard 1876 / Ramanujan 1913) | 丢番图方程 / 阶乘与二次剩余 | **OPEN** | 证明 $n\le 11$ 仅 Brown 数对 $(4,5),(5,11),(7,71)$ 、奇素数幂与 $2$-adic 分裂、迁移 Wilson 定理证明 $(n+1)^2\mid (n!+1)$ ，并从零证明**二次互反律第二补充定理**推出 $n+2, n+3 \equiv 3,5\pmod 8$ 无穷素数邻域障碍族 | [`BrocardProblem.lean`](lean_project/FrontierMath/BrocardProblem.lean) | [`BROCARD_PROBLEM_REPORT.md`](docs/BROCARD_PROBLEM_REPORT.md) |
 
 ---
 
@@ -59,7 +60,8 @@
 │   ├── LEHMER_TOTIENT_REPORT.md
 │   ├── ODD_PERFECT_REPORT.md
 │   ├── LONELY_RUNNER_REPORT.md
-│   └── ERDOS_MOSER_REPORT.md
+│   ├── ERDOS_MOSER_REPORT.md
+│   └── BROCARD_PROBLEM_REPORT.md
 ├── lean_project/                           # 纯 Lean 4.36.0 自包含形式化工程
 │   ├── FrontierMath/
 │   │   ├── WowConjecture84.lean            # 有限简单图、最短路距离、半径、直径、诱导树
@@ -84,7 +86,8 @@
 │   │   ├── OddPerfect.lean                 # 奇完全数猜想 (OPEN, Antiquity)：Euler 结构、105∤n、ω≥4 与 ω≥7
 │   │   ├── LonelyRunner.lean               # 孤独跑者猜想 (OPEN, 1967)：k≤2、稀疏序列全定理、万有 1/(2k) 界与紧性
 │   │   ├── ErdosMoser.lean                 # Erdős–Moser 猜想 (OPEN, 1953)：奇指数排除、尺度界、模 16/9 与素因子障碍
-│   │   └── Audit.lean                      # 160 项核心定理 #print axioms 公理审计
+│   │   ├── BrocardProblem.lean             # Brocard 问题 (OPEN, 1876)：n≤11 分类、p-adic 分裂、Wilson 桥与二次互反障碍族
+│   │   └── Audit.lean                      # 169 项核心定理 #print axioms 公理审计
 │   └── lakefile.toml
 ├── research_targets/                       # 开放猜想调研与 Python 计算实验日志
 │   ├── RESEARCH_SURVEY.md                  # 从 1,918 个 formal-conjectures 开放题中筛选的调研报告
@@ -97,14 +100,14 @@
 
 ## 本地一键复现与验证 (Verification & Axiom Audit)
 
-本项目不依赖重型外部库，只需本地安装 Lean 4（ `leanprover/lean4:v4.36.0` ），即可在数秒内从零编译并完成全部 160 项核心定理的公理审计：
+本项目不依赖重型外部库，只需本地安装 Lean 4（ `leanprover/lean4:v4.36.0` ），即可在数秒内从零编译并完成全部 169 项核心定理的公理审计：
 
 ```bash
 cd lean_project
 lake build
 ```
 
-实测输出：`Build completed successfully (80 jobs).`，零错误、零警告，且 [`Audit.lean`](lean_project/FrontierMath/Audit.lean) 验证：
+实测输出：`Build completed successfully (83 jobs).`，零错误、零警告，且 [`Audit.lean`](lean_project/FrontierMath/Audit.lean) 验证：
 - 全项目零 `sorry`、零 `admit`、零自定义 `axiom`；
 - `HaslerA001146`、`ErdosStraus`（除反证法反例定理外）、`CernyConjecture`（除 `cerny_n3_no_shorter_reset` 外）、`FiniteFieldChar.mul_invMod_eq_one` / `prime_dvd_mul`、`RamseyPaley.handshaking_even`、`ExtremalSetTheory.linIndepF2_card_le` / `oddtown_bound` / `eventown_sharp` 及 `QuantumMUB.GaussInt.normSq_mul` 均为完全构造性证明，仅依赖 `[propext]` 或 `[propext, Quot.sound]`；
 - 其余定理均仅依赖标准公理 `[propext, Classical.choice, Quot.sound]`。
@@ -112,7 +115,7 @@ lake build
 ---
 
 ## 检索关键词 (Keywords & Related Benchmarks)
-`Lean 4` · `Formal Mathematics` · `Open Conjectures` · `google-deepmind/formal-conjectures` · `Written on the Wall II` · `WOWII Conjecture 40` · `WOWII Conjecture 84` · `OEIS A001146` · `Hasler Conjecture` · `Catch-Up Game Conjecture` · `Frankl Union-Closed Sets Conjecture` · `Open Quantum Problems` · `Mutually Unbiased Bases` · `Quantum Information` · `Erdos-Straus Conjecture` · `Cerny Conjecture` · `Hadamard Conjecture` · `Paley Construction` · `Jacobsthal Sum` · `Wilson Theorem` · `Ramsey Theory` · `Strongly Regular Graphs` · `Additive Combinatorics` · `Cauchy-Davenport` · `Erdos-Ginzburg-Ziv` · `Zero-Sum Theory` · `Extremal Set Theory` · `Oddtown` · `Eventown` · `Fishers Inequality` · `Polynomial Method` · `Chevalley-Warning Theorem` · `Olson Theorem` · `Giuga Conjecture` · `Carmichael Numbers` · `Ryser Conjecture` · `Latin Squares` · `Brualdi-Stein Conjecture` · `Lehmer Totient Problem` · `Euler Totient` · `Odd Perfect Numbers` · `Sylvester Theorem` · `Lonely Runner Conjecture` · `Diophantine Approximation` · `Erdos-Moser Conjecture` · `Power Sums` · `Algebraic Combinatorics` · `Zero Sorry`
+`Lean 4` · `Formal Mathematics` · `Open Conjectures` · `google-deepmind/formal-conjectures` · `Written on the Wall II` · `WOWII Conjecture 40` · `WOWII Conjecture 84` · `OEIS A001146` · `Hasler Conjecture` · `Catch-Up Game Conjecture` · `Frankl Union-Closed Sets Conjecture` · `Open Quantum Problems` · `Mutually Unbiased Bases` · `Quantum Information` · `Erdos-Straus Conjecture` · `Cerny Conjecture` · `Hadamard Conjecture` · `Paley Construction` · `Jacobsthal Sum` · `Wilson Theorem` · `Ramsey Theory` · `Strongly Regular Graphs` · `Additive Combinatorics` · `Cauchy-Davenport` · `Erdos-Ginzburg-Ziv` · `Zero-Sum Theory` · `Extremal Set Theory` · `Oddtown` · `Eventown` · `Fishers Inequality` · `Polynomial Method` · `Chevalley-Warning Theorem` · `Olson Theorem` · `Giuga Conjecture` · `Carmichael Numbers` · `Ryser Conjecture` · `Latin Squares` · `Brualdi-Stein Conjecture` · `Lehmer Totient Problem` · `Euler Totient` · `Odd Perfect Numbers` · `Sylvester Theorem` · `Lonely Runner Conjecture` · `Diophantine Approximation` · `Erdos-Moser Conjecture` · `Power Sums` · `Brocard Problem` · `Quadratic Reciprocity` · `Algebraic Combinatorics` · `Zero Sorry`
 
 ---
 

@@ -18,6 +18,7 @@ import FrontierMath.LehmerTotient
 import FrontierMath.OddPerfect
 import FrontierMath.LonelyRunner
 import FrontierMath.ErdosMoser
+import FrontierMath.BrocardProblem
 
 -- Audit of WOWII Conjecture 84 Theorems (Graph Theory)
 #print axioms WowConjecture84.tree_ge_diam_add_one
@@ -214,3 +215,12 @@ import FrontierMath.ErdosMoser
 #print axioms ErdosMoser.erdos_moser_mod_nine
 #print axioms ErdosMoser.moser_prime_dvd_m_sub_one
 #print axioms ErdosMoser.moser_prime_dvd_m_add_one
+#print axioms BrocardProblem.brocard_brown_numbers
+#print axioms BrocardProblem.brocard_ge_four_and_odd
+#print axioms BrocardProblem.brocard_small_classification
+#print axioms BrocardProblem.brocard_odd_prime_pow_split
+#print axioms BrocardProblem.brocard_two_adic_split
+#print axioms BrocardProblem.brocard_wilson_prime_bridge
+#print axioms BrocardProblem.second_supplement_qr_two
+#print axioms BrocardProblem.brocard_no_sol_prime_sub_two
+#print axioms BrocardProblem.brocard_no_sol_prime_sub_three
