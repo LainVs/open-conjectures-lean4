@@ -23,6 +23,7 @@ import FrontierMath.GracefulTrees
 import FrontierMath.SingmasterConjecture
 import FrontierMath.GrimmConjecture
 import FrontierMath.Conway99Moore
+import FrontierMath.BruckRyser
 
 -- Audit of WOWII Conjecture 84 Theorems (Graph Theory)
 #print axioms WowConjecture84.tree_ge_diam_add_one
@@ -268,3 +269,14 @@ import FrontierMath.Conway99Moore
 #print axioms Conway99Moore.conway99_exact_spectrum
 #print axioms Conway99Moore.srg_9_4_1_2_exists
 #print axioms Conway99Moore.petersen_moore_exists
+
+-- Prime Power Conjecture for Finite Projective Planes (OPEN) & Bruck-Ryser (1949) — 9 theorems (total: 214)
+#print axioms BruckRyser.lagrange_four_squares
+#print axioms BruckRyser.rat_sum_two_sq_implies_int
+#print axioms BruckRyser.not_sum_two_sq_of_prime_mod4_sqfree
+#print axioms BruckRyser.pp_incidence_quadratic
+#print axioms BruckRyser.bruck_ryser_theorem
+#print axioms BruckRyser.no_projective_plane_of_prime_mod4_sqfree
+#print axioms BruckRyser.no_projective_plane_order_6_14_21_22
+#print axioms BruckRyser.fano_plane_exists
+#print axioms BruckRyser.pg2_order3_exists
