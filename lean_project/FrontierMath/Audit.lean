@@ -22,6 +22,7 @@ import FrontierMath.BrocardProblem
 import FrontierMath.GracefulTrees
 import FrontierMath.SingmasterConjecture
 import FrontierMath.GrimmConjecture
+import FrontierMath.Conway99Moore
 
 -- Audit of WOWII Conjecture 84 Theorems (Graph Theory)
 #print axioms WowConjecture84.tree_ge_diam_add_one
@@ -256,3 +257,14 @@ import FrontierMath.GrimmConjecture
 #print axioms GrimmConjecture.grimm_composite_prime_le_half
 #print axioms GrimmConjecture.grimm_distinct_primes_lower_bound
 #print axioms GrimmConjecture.grimm_hall_necessary
+
+-- Conway's 99-Graph & Hoffman-Singleton 57-Moore Graph Problems (OPEN) — 9 theorems (total: 205)
+#print axioms Conway99Moore.idempotent_trace_eq_rank
+#print axioms Conway99Moore.srg_param_eq
+#print axioms Conway99Moore.srg_integrality_theorem
+#print axioms Conway99Moore.hoffman_singleton_classification
+#print axioms Conway99Moore.conway_family_even_and_triangles
+#print axioms Conway99Moore.conway_family_classification
+#print axioms Conway99Moore.conway99_exact_spectrum
+#print axioms Conway99Moore.srg_9_4_1_2_exists
+#print axioms Conway99Moore.petersen_moore_exists

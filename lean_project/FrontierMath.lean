@@ -25,4 +25,5 @@ import FrontierMath.BrocardProblem
 import FrontierMath.GracefulTrees
 import FrontierMath.SingmasterConjecture
 import FrontierMath.GrimmConjecture
+import FrontierMath.Conway99Moore
 import FrontierMath.Audit
