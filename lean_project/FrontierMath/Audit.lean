@@ -15,6 +15,7 @@ import FrontierMath.ChevalleyWarning
 import FrontierMath.GiugaConjecture
 import FrontierMath.RyserLatinSquares
 import FrontierMath.LehmerTotient
+import FrontierMath.OddPerfect
 
 -- Audit of WOWII Conjecture 84 Theorems (Graph Theory)
 #print axioms WowConjecture84.tree_ge_diam_add_one
@@ -181,3 +182,14 @@ import FrontierMath.LehmerTotient
 #print axioms LehmerTotient.lehmer_no_congruent_one_mod_p
 #print axioms LehmerTotient.lehmer_min_four_prime_factors
 #print axioms LehmerTotient.lehmer_min_seven_prime_factors_of_not_dvd_3
+
+-- Domain 16: Odd Perfect Numbers Conjecture (OPEN, Antiquity)
+#print axioms OddPerfect.sigma_prime_pow
+#print axioms OddPerfect.sigma_mul_coprime
+#print axioms OddPerfect.euclid_even_perfect
+#print axioms OddPerfect.euler_odd_perfect_form
+#print axioms OddPerfect.odd_perfect_mod_four
+#print axioms OddPerfect.odd_perfect_not_div_105
+#print axioms OddPerfect.odd_perfect_min_three_prime_factors
+#print axioms OddPerfect.odd_perfect_min_four_prime_factors
+#print axioms OddPerfect.odd_perfect_min_seven_prime_factors_of_not_dvd_3
