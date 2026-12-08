@@ -33,7 +33,7 @@ In this module, we build both $\mathbb{F}_2$ and $\mathbb{Z}$ linear-independenc
 ### 3.1 $\mathbb{F}_2$ Gaussian Elimination & Self-Orthogonal Dual Basis
 1. **`linIndepF2_card_le`**: Inducts on dimension $n$, stripping coordinate `last = n` via `a ^^ v` pivot elimination (`elimLast`) while preserving `LinIndepF2`.
 2. **`row_reduce_basis`**: Given a linearly independent list $B \subseteq \mathbb{F}_2^n$, constructs a reduced row-echelon basis $B'$ and pivot list $P$ with `B'[r] (P[s])` $= \delta_{r,s}$, while preserving $\operatorname{span}(B') \subseteq \operatorname{span}(B)$.
-3. **`self_ortho_f2_card_le`**: Extends $B'$ by the $k$ standard basis vectors $e_{P[0]}, \dots, e_{P[k-1]}$. Because $B'$ is self-orthogonal ($\langle u, v \rangle_{\mathbb{F}_2} = 0$ for all $u, v \in \operatorname{span}(B)$) while $\langle b_t, e_{P[s]} \rangle_{\mathbb{F}_2} = \delta_{t,s}$, the combined list $B' \mathbin{+\!+} D$ of length $2k$ is $\mathbb{F}_2$-linearly independent in $\mathbb{F}_2^n$, yielding $2k \le n$.
+3. **`self_ortho_f2_card_le`**: Extends $B'$ by the $k$ standard basis vectors $e_{P[0]}, \dots, e_{P[k-1]}$. Because $B'$ is self-orthogonal ($\langle u, v \rangle_{\mathbb{F}_2} = 0$ for all $u, v \in \operatorname{span}(B)$) while $\langle b_t, e_{P[s]} \rangle_{\mathbb{F}_2} = \delta_{t,s}$, the combined list $B' \mathbin{++} D$ of length $2k$ is $\mathbb{F}_2$-linearly independent in $\mathbb{F}_2^n$, yielding $2k \le n$.
 
 ### 3.2 Berlekamp's Oddtown & Eventown Theorems
 - **Oddtown**: Any nontrivial $\mathbb{F}_2$-linear combination $\bigoplus_{A \in S} v_A = 0$ dotted with $v_{A_0}$ ($A_0 \in S$) yields $\langle v_{A_0}, v_{A_0} \rangle_{\mathbb{F}_2} = 1$, a contradiction.

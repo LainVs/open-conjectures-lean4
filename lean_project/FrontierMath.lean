@@ -14,4 +14,5 @@ import FrontierMath.HadamardConjecture
 import FrontierMath.RamseyPaley
 import FrontierMath.ZeroSumEGZ
 import FrontierMath.ExtremalSetTheory
+import FrontierMath.ChevalleyWarning
 import FrontierMath.Audit

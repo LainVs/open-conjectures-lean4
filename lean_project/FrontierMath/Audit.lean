@@ -11,6 +11,7 @@ import FrontierMath.HadamardConjecture
 import FrontierMath.RamseyPaley
 import FrontierMath.ZeroSumEGZ
 import FrontierMath.ExtremalSetTheory
+import FrontierMath.ChevalleyWarning
 
 -- Audit of WOWII Conjecture 84 Theorems (Graph Theory)
 #print axioms WowConjecture84.tree_ge_diam_add_one
@@ -132,3 +133,15 @@ import FrontierMath.ExtremalSetTheory
 #print axioms ExtremalSetTheory.eventown_sharp
 #print axioms ExtremalSetTheory.linIndepInt_card_le
 #print axioms ExtremalSetTheory.nonuniform_fisher_inequality
+
+-- Audit of Polynomial Method over Finite Fields (Chevalley-Warning & Olson's Theorem)
+#print axioms ChevalleyWarning.fermat_little
+#print axioms ChevalleyWarning.poly_roots_le_deg
+#print axioms ChevalleyWarning.sum_pow_mod_p
+#print axioms ChevalleyWarning.sum_monomial_mod_p
+#print axioms ChevalleyWarning.chevalley_warning_system
+#print axioms ChevalleyWarning.chevalley_nontrivial_zero
+#print axioms ChevalleyWarning.quadratic_form_three_vars
+#print axioms ChevalleyWarning.chevalley_warning_sharp
+#print axioms ChevalleyWarning.olson_zero_sum
+#print axioms ChevalleyWarning.olson_sharp
