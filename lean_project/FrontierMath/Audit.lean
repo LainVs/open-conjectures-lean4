@@ -16,6 +16,7 @@ import FrontierMath.GiugaConjecture
 import FrontierMath.RyserLatinSquares
 import FrontierMath.LehmerTotient
 import FrontierMath.OddPerfect
+import FrontierMath.LonelyRunner
 
 -- Audit of WOWII Conjecture 84 Theorems (Graph Theory)
 #print axioms WowConjecture84.tree_ge_diam_add_one
@@ -193,3 +194,12 @@ import FrontierMath.OddPerfect
 #print axioms OddPerfect.odd_perfect_min_three_prime_factors
 #print axioms OddPerfect.odd_perfect_min_four_prime_factors
 #print axioms OddPerfect.odd_perfect_min_seven_prime_factors_of_not_dvd_3
+#print axioms LonelyRunner.lonely_scaling_invariance
+#print axioms LonelyRunner.lonely_runner_k1
+#print axioms LonelyRunner.lonely_runner_k2
+#print axioms LonelyRunner.lonely_runner_not_dvd_k_add_one
+#print axioms LonelyRunner.lonely_runner_arith_prog
+#print axioms LonelyRunner.lonely_runner_lacunary
+#print axioms LonelyRunner.lonely_runner_lacunary_factor_three
+#print axioms LonelyRunner.lonely_runner_universal_half_bound
+#print axioms LonelyRunner.lonely_runner_sharpness

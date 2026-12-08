@@ -19,4 +19,5 @@ import FrontierMath.GiugaConjecture
 import FrontierMath.RyserLatinSquares
 import FrontierMath.LehmerTotient
 import FrontierMath.OddPerfect
+import FrontierMath.LonelyRunner
 import FrontierMath.Audit
