@@ -19,6 +19,7 @@ import FrontierMath.OddPerfect
 import FrontierMath.LonelyRunner
 import FrontierMath.ErdosMoser
 import FrontierMath.BrocardProblem
+import FrontierMath.GracefulTrees
 
 -- Audit of WOWII Conjecture 84 Theorems (Graph Theory)
 #print axioms WowConjecture84.tree_ge_diam_add_one
@@ -224,3 +225,12 @@ import FrontierMath.BrocardProblem
 #print axioms BrocardProblem.second_supplement_qr_two
 #print axioms BrocardProblem.brocard_no_sol_prime_sub_two
 #print axioms BrocardProblem.brocard_no_sol_prime_sub_three
+#print axioms GracefulTrees.graceful_complement_symmetry
+#print axioms GracefulTrees.rosa_eulerian_parity_obstruction
+#print axioms GracefulTrees.cycle_not_graceful_mod4
+#print axioms GracefulTrees.path_graceful
+#print axioms GracefulTrees.star_graceful
+#print axioms GracefulTrees.caterpillar_graceful
+#print axioms GracefulTrees.complete_graph_graceful_le_4
+#print axioms GracefulTrees.complete_graph_not_graceful_ge_5
+#print axioms GracefulTrees.complete_graph_graceful_iff

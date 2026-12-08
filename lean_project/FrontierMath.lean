@@ -22,4 +22,5 @@ import FrontierMath.OddPerfect
 import FrontierMath.LonelyRunner
 import FrontierMath.ErdosMoser
 import FrontierMath.BrocardProblem
+import FrontierMath.GracefulTrees
 import FrontierMath.Audit
