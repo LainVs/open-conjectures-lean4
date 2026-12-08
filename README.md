@@ -5,7 +5,7 @@
 [![Standard Axioms Only](https://img.shields.io/badge/Axioms-Standard%20Only-success.svg)](#verification--axiom-audit)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-lightgrey.svg)](https://www.apache.org/licenses/LICENSE-2.0)
 
-> **Self-contained, zero-`sorry` Lean 4 formalizations and human-readable proofs for active open conjectures and foundational theorems across 13 domains: Graph Theory, Number Theory, Combinatorial Game Theory, Extremal Set Theory (Linear Algebra Method), Quantum Information Theory, Diophantine Equations, Automata Theory, Algebraic Combinatorics, Ramsey Theory, Additive Combinatorics (Zero-Sum Theory), Polynomial Method over Finite Fields, and Giuga's Conjecture.**  
+> **Self-contained, zero-`sorry` Lean 4 formalizations and human-readable proofs for active open conjectures and foundational theorems across 14 domains: Graph Theory, Number Theory, Combinatorial Game Theory, Extremal Set Theory (Linear Algebra Method), Quantum Information Theory, Diophantine Equations, Automata Theory, Algebraic Combinatorics, Ramsey Theory, Additive Combinatorics (Zero-Sum Theory), Polynomial Method over Finite Fields, Giuga's Conjecture, and Ryser's Conjecture on Latin Squares.**  
 > 本仓库针对多领域至今仍未解决（OPEN）的数学、理论物理与理论计算机科学前沿猜想，提供**零 `sorry`、纯 Lean 4.36.0 核心库自包含形式化证明**（无需拉取庞大 Mathlib 编译缓存）、Python 计算探索脚本及完整的人类可读自然语言解析报告。
 
 ---
@@ -23,11 +23,12 @@
 | **Erdős–Straus Conjecture**<br>*(1948)* | 加性数论 / 丢番图方程 | **OPEN** | 证明乘法封闭性、全部 $n \not\equiv 1 \pmod{24}$ 完全成立、最小反例必为素数且 $\equiv 1 \pmod{24}$ ，以及 $2\le n\le 100$ 全量验证 | [`ErdosStraus.lean`](lean_project/FrontierMath/ErdosStraus.lean) | [`ERDOS_STRAUS_REPORT.md`](docs/ERDOS_STRAUS_REPORT.md) |
 | **Černý's Conjecture**<br>*(1964)* | 理论计算机科学 / 自动机理论 | **OPEN** | 证明成对归并同步等价性、 $n=1,2$ 完全解决、全维极值自动机 $C_n$ 的 $(n-1)^2$ 同步定理，以及 $C_3$ 无更短复位词的内核紧性证明 | [`CernyConjecture.lean`](lean_project/FrontierMath/CernyConjecture.lean) | [`CERNY_CONJECTURE_REPORT.md`](docs/CERNY_CONJECTURE_REPORT.md) |
 | **Hadamard Matrix Conjecture**<br>*(Hadamard, 1893)* | 代数组合 / 有限域特征和 | **OPEN** (一般 $4k$ 阶) | 从零构建 $\mathbb{F}_p$ 二次特征理论、Jacobsthal 和与 Wilson 定理，证明 Sylvester–Paley 必要性（ $4\mid n$ ）、Kronecker 积闭包、全素数 **Paley I 型 ($p\equiv 3\pmod 4$)** 与 **Paley II 型 ($p\equiv 1\pmod 4$)** 完整 1933 理论，覆盖一切奇素数 $2(p+1)$ 阶及 $12,20,24,28,36$ 阶显式存在性 | [`FiniteFieldChar.lean`](lean_project/FrontierMath/FiniteFieldChar.lean)<br>[`HadamardConjecture.lean`](lean_project/FrontierMath/HadamardConjecture.lean) | [`HADAMARD_PALEY_REPORT.md`](docs/HADAMARD_PALEY_REPORT.md) |
-| **Ramsey Theory & Paley SRGs**<br>(Exact $R(3,3)=6,\quad  R(4,4)=18$)* | Ramsey 理论 / 强正则图 | **跨领域迁移**<br>*(通向 $R(5,5)$) | 证明二次互反律第一补充（ $p\equiv 1\pmod 4 \implies \chi(-1)=1$ ）、Paley 强正则图参数 $(p,\frac{p-1}{2},\frac{p-5}{4},\frac{p-1}{4})$ 、握手奇偶收紧定理与精确 Ramsey 定理 $R(3,3)=6,\quad  R(4,4)=18$ | [`RamseyPaley.lean`](lean_project/FrontierMath/RamseyPaley.lean) | [`RAMSEY_PALEY_REPORT.md`](docs/RAMSEY_PALEY_REPORT.md) |
+| **Ramsey Theory & Paley SRGs**<br>(Exact $R(3,3)=6,\quad R(4,4)=18$ ) | Ramsey 理论 / 强正则图 | **跨领域迁移**<br>(通向 $R(5,5)$ ) | 证明二次互反律第一补充（ $p\equiv 1\pmod 4 \implies \chi(-1)=1$ ）、Paley 强正则图参数 $(p,\frac{p-1}{2},\frac{p-5}{4},\frac{p-1}{4})$ 、握手奇偶收紧定理与精确 Ramsey 定理 $R(3,3)=6,\quad R(4,4)=18$ | [`RamseyPaley.lean`](lean_project/FrontierMath/RamseyPaley.lean) | [`RAMSEY_PALEY_REPORT.md`](docs/RAMSEY_PALEY_REPORT.md) |
 | **Cauchy–Davenport & Erdős–Ginzburg–Ziv (EGZ)**<br>*(1961)* | 加性组合 / 零和理论 | **定理全证明 + 紧性** | 通过 Dyson $e$-变换与循环游走引理证明 **Cauchy–Davenport 定理**、**素数 EGZ**、**乘法归约**、**全正整数 EGZ 定理**（ $2n-1$ 个整数必有 $n$ 个之和被 $n$ 整除）及 $2n-2$ 精确紧性 | [`ZeroSumEGZ.lean`](lean_project/FrontierMath/ZeroSumEGZ.lean) | [`ZERO_SUM_EGZ_REPORT.md`](docs/ZERO_SUM_EGZ_REPORT.md) |
 | **Oddtown, Eventown & Non-Uniform Fisher**<br>*(Berlekamp 1969 / Majumdar 1953)* | 极值集合论 / 线性代数方法 | **定理全证明 + 紧性** | 从零构建 $\mathbb{F}_2$ 与 $\mathbb{Z}$ 高斯消元引擎及 RREF 对偶基延拓，证明 $\mathbb{F}_2$ 自正交子空间 $\le \lfloor n/2\rfloor$ 、**Oddtown**（ $\le n$ ）、**Eventown**（ $\le 2^{\lfloor n/2\rfloor}$ ）及双方显式紧性构造，并基于 Gram 矩阵二次型正定性证明**非均匀 Fisher 不等式**（ $\lambda \ge 1$ ） | [`ExtremalSetTheory.lean`](lean_project/FrontierMath/ExtremalSetTheory.lean) | [`EXTREMAL_SET_THEORY_REPORT.md`](docs/EXTREMAL_SET_THEORY_REPORT.md) |
 | **Chevalley–Warning & Olson's Theorem**<br>(Chevalley 1935 / Olson 1969) | 有限域多项式方法 / 零和理论 | **定理全证明 + 紧性** | 从零证明 **Fermat 小定理**、单变量根数界、**Chevalley–Warning 多项式系统定理**、**三元二次型非平凡零点定理**与 **Olson 零和定理**（ $d(p-1)+1$ 向量必有非空零和子集），并给出二次型与 Olson 双方显式紧性构造 | [`ChevalleyWarning.lean`](lean_project/FrontierMath/ChevalleyWarning.lean) | [`CHEVALLEY_WARNING_REPORT.md`](docs/CHEVALLEY_WARNING_REPORT.md) |
 | **Giuga's Conjecture**<br>(Giuga, 1950) | 初等数论 / 素性判别 | **OPEN** | 跨领域迁移 `ChevalleyWarning.sum_pow_mod_p` 证明任意反例必为奇无平方因子 Carmichael–Giuga 数（充要等价定理）、倒数和障碍 $\sum_{p\mid n} 1/p > 1$ 、至少 $9$ 个素因子定理与显式下界 $n \ge 3234846615$ | [`GiugaConjecture.lean`](lean_project/FrontierMath/GiugaConjecture.lean) | [`GIUGA_CONJECTURE_REPORT.md`](docs/GIUGA_CONJECTURE_REPORT.md) |
+| **Ryser's Conjecture (Latin Squares)**<br>(Ryser, 1967) | 组合设计 / 拉丁方横截线 | **OPEN** | 证明循环拉丁方奇阶横截线与偶阶 Euler 奇偶障碍、Brualdi–Stein $(2m-1)$ 显式构造、同位不变性与直积闭包、 $1,3$ 阶全解、跨领域迁移 `even_length_of_involution` 证明全部奇阶 Abelian 群定理及通用贪心界 $\lfloor(n+1)/2\rfloor$ | [`RyserLatinSquares.lean`](lean_project/FrontierMath/RyserLatinSquares.lean) | [`RYSER_LATIN_SQUARES_REPORT.md`](docs/RYSER_LATIN_SQUARES_REPORT.md) |
 
 ---
 
@@ -49,7 +50,8 @@
 │   ├── ZERO_SUM_EGZ_REPORT.md
 │   ├── EXTREMAL_SET_THEORY_REPORT.md
 │   ├── CHEVALLEY_WARNING_REPORT.md
-│   └── GIUGA_CONJECTURE_REPORT.md
+│   ├── GIUGA_CONJECTURE_REPORT.md
+│   └── RYSER_LATIN_SQUARES_REPORT.md
 ├── lean_project/                           # 纯 Lean 4.36.0 自包含形式化工程
 │   ├── FrontierMath/
 │   │   ├── WowConjecture84.lean            # 有限简单图、最短路距离、半径、直径、诱导树
@@ -69,7 +71,8 @@
 │   │   ├── ExtremalSetTheory.lean          # F2/Z 消元、Oddtown/Eventown 紧性与非均匀 Fisher 不等式
 │   │   ├── ChevalleyWarning.lean           # 有限域多项式方法：Chevalley–Warning、三元二次型与 Olson 定理
 │   │   ├── GiugaConjecture.lean            # Giuga 猜想 (OPEN, 1950)：结构等价、9 素因子与 3.2B 下界
-│   │   └── Audit.lean                      # 114 项核心定理 #print axioms 公理审计
+│   │   ├── RyserLatinSquares.lean          # Ryser 猜想 (OPEN, 1967)：Euler 障碍、3 阶、奇 Abelian 群与贪心界
+│   │   └── Audit.lean                      # 123 项核心定理 #print axioms 公理审计
 │   └── lakefile.toml
 ├── research_targets/                       # 开放猜想调研与 Python 计算实验日志
 │   ├── RESEARCH_SURVEY.md                  # 从 1,918 个 formal-conjectures 开放题中筛选的调研报告
@@ -82,14 +85,14 @@
 
 ## 本地一键复现与验证 (Verification & Axiom Audit)
 
-本项目不依赖重型外部库，只需本地安装 Lean 4（ `leanprover/lean4:v4.36.0` ），即可在数秒内从零编译并完成全部 114 项核心定理的公理审计：
+本项目不依赖重型外部库，只需本地安装 Lean 4（ `leanprover/lean4:v4.36.0` ），即可在数秒内从零编译并完成全部 123 项核心定理的公理审计：
 
 ```bash
 cd lean_project
 lake build
 ```
 
-实测输出：`Build completed successfully (65 jobs).`，零错误、零警告，且 [`Audit.lean`](lean_project/FrontierMath/Audit.lean) 验证：
+实测输出：`Build completed successfully (68 jobs).`，零错误、零警告，且 [`Audit.lean`](lean_project/FrontierMath/Audit.lean) 验证：
 - 全项目零 `sorry`、零 `admit`、零自定义 `axiom`；
 - `HaslerA001146`、`ErdosStraus`（除反证法反例定理外）、`CernyConjecture`（除 `cerny_n3_no_shorter_reset` 外）、`FiniteFieldChar.mul_invMod_eq_one` / `prime_dvd_mul`、`RamseyPaley.handshaking_even`、`ExtremalSetTheory.linIndepF2_card_le` / `oddtown_bound` / `eventown_sharp` 及 `QuantumMUB.GaussInt.normSq_mul` 均为完全构造性证明，仅依赖 `[propext]` 或 `[propext, Quot.sound]`；
 - 其余定理均仅依赖标准公理 `[propext, Classical.choice, Quot.sound]`。
@@ -97,7 +100,7 @@ lake build
 ---
 
 ## 检索关键词 (Keywords & Related Benchmarks)
-`Lean 4` · `Formal Mathematics` · `Open Conjectures` · `google-deepmind/formal-conjectures` · `Written on the Wall II` · `WOWII Conjecture 40` · `WOWII Conjecture 84` · `OEIS A001146` · `Hasler Conjecture` · `Catch-Up Game Conjecture` · `Frankl Union-Closed Sets Conjecture` · `Open Quantum Problems` · `Mutually Unbiased Bases` · `Quantum Information` · `Erdos-Straus Conjecture` · `Cerny Conjecture` · `Hadamard Conjecture` · `Paley Construction` · `Jacobsthal Sum` · `Wilson Theorem` · `Ramsey Theory` · `Strongly Regular Graphs` · `Additive Combinatorics` · `Cauchy-Davenport` · `Erdos-Ginzburg-Ziv` · `Zero-Sum Theory` · `Extremal Set Theory` · `Oddtown` · `Eventown` · `Fishers Inequality` · `Polynomial Method` · `Chevalley-Warning Theorem` · `Olson Theorem` · `Giuga Conjecture` · `Carmichael Numbers` · `Algebraic Combinatorics` · `Zero Sorry`
+`Lean 4` · `Formal Mathematics` · `Open Conjectures` · `google-deepmind/formal-conjectures` · `Written on the Wall II` · `WOWII Conjecture 40` · `WOWII Conjecture 84` · `OEIS A001146` · `Hasler Conjecture` · `Catch-Up Game Conjecture` · `Frankl Union-Closed Sets Conjecture` · `Open Quantum Problems` · `Mutually Unbiased Bases` · `Quantum Information` · `Erdos-Straus Conjecture` · `Cerny Conjecture` · `Hadamard Conjecture` · `Paley Construction` · `Jacobsthal Sum` · `Wilson Theorem` · `Ramsey Theory` · `Strongly Regular Graphs` · `Additive Combinatorics` · `Cauchy-Davenport` · `Erdos-Ginzburg-Ziv` · `Zero-Sum Theory` · `Extremal Set Theory` · `Oddtown` · `Eventown` · `Fishers Inequality` · `Polynomial Method` · `Chevalley-Warning Theorem` · `Olson Theorem` · `Giuga Conjecture` · `Carmichael Numbers` · `Ryser Conjecture` · `Latin Squares` · `Brualdi-Stein Conjecture` · `Algebraic Combinatorics` · `Zero Sorry`
 
 ---
 

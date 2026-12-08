@@ -13,6 +13,7 @@ import FrontierMath.ZeroSumEGZ
 import FrontierMath.ExtremalSetTheory
 import FrontierMath.ChevalleyWarning
 import FrontierMath.GiugaConjecture
+import FrontierMath.RyserLatinSquares
 
 -- Audit of WOWII Conjecture 84 Theorems (Graph Theory)
 #print axioms WowConjecture84.tree_ge_diam_add_one
@@ -157,3 +158,14 @@ import FrontierMath.GiugaConjecture
 #print axioms GiugaConjecture.giuga_reciprocal_sum_gt_one
 #print axioms GiugaConjecture.giuga_min_nine_prime_factors
 #print axioms GiugaConjecture.giuga_counterexample_gt_3billion
+
+-- Audit of Ryser's Conjecture on Latin Squares (OPEN, 1967)
+#print axioms RyserLatinSquares.cyclic_latin_odd_transversal
+#print axioms RyserLatinSquares.cyclic_latin_even_no_transversal
+#print axioms RyserLatinSquares.cyclic_latin_even_partial_transversal
+#print axioms RyserLatinSquares.latin_isotopy_invariance
+#print axioms RyserLatinSquares.latin_product_transversal
+#print axioms RyserLatinSquares.ryser_order_1
+#print axioms RyserLatinSquares.ryser_order_3
+#print axioms RyserLatinSquares.abelian_group_odd_transversal
+#print axioms RyserLatinSquares.latin_greedy_partial_transversal
