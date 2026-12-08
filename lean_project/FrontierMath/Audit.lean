@@ -10,6 +10,7 @@ import FrontierMath.FiniteFieldChar
 import FrontierMath.HadamardConjecture
 import FrontierMath.RamseyPaley
 import FrontierMath.ZeroSumEGZ
+import FrontierMath.ExtremalSetTheory
 
 -- Audit of WOWII Conjecture 84 Theorems (Graph Theory)
 #print axioms WowConjecture84.tree_ge_diam_add_one
@@ -121,3 +122,13 @@ import FrontierMath.ZeroSumEGZ
 #print axioms ZeroSumEGZ.egz_mul
 #print axioms ZeroSumEGZ.erdos_ginzburg_ziv
 #print axioms ZeroSumEGZ.egz_sharp
+
+-- Audit of Linear Algebra Method in Extremal Set Theory (Oddtown, Eventown & Non-Uniform Fisher)
+#print axioms ExtremalSetTheory.linIndepF2_card_le
+#print axioms ExtremalSetTheory.self_ortho_f2_card_le
+#print axioms ExtremalSetTheory.oddtown_bound
+#print axioms ExtremalSetTheory.oddtown_sharp
+#print axioms ExtremalSetTheory.eventown_bound
+#print axioms ExtremalSetTheory.eventown_sharp
+#print axioms ExtremalSetTheory.linIndepInt_card_le
+#print axioms ExtremalSetTheory.nonuniform_fisher_inequality
