@@ -20,6 +20,7 @@ import FrontierMath.LonelyRunner
 import FrontierMath.ErdosMoser
 import FrontierMath.BrocardProblem
 import FrontierMath.GracefulTrees
+import FrontierMath.SingmasterConjecture
 
 -- Audit of WOWII Conjecture 84 Theorems (Graph Theory)
 #print axioms WowConjecture84.tree_ge_diam_add_one
@@ -234,3 +235,12 @@ import FrontierMath.GracefulTrees
 #print axioms GracefulTrees.complete_graph_graceful_le_4
 #print axioms GracefulTrees.complete_graph_not_graceful_ge_5
 #print axioms GracefulTrees.complete_graph_graceful_iff
+#print axioms SingmasterConjecture.choose_symm
+#print axioms SingmasterConjecture.choose_strict_mono_n
+#print axioms SingmasterConjecture.choose_central_ge_two_pow
+#print axioms SingmasterConjecture.singmaster_trivial_two_appearances
+#print axioms SingmasterConjecture.singmaster_triangular_four_appearances
+#print axioms SingmasterConjecture.singmaster_3003_eight_appearances
+#print axioms SingmasterConjecture.singmaster_log_upper_bound
+#print axioms SingmasterConjecture.lind_singmaster_identity
+#print axioms SingmasterConjecture.singmaster_infinitely_many_six
