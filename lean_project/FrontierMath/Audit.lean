@@ -17,6 +17,7 @@ import FrontierMath.RyserLatinSquares
 import FrontierMath.LehmerTotient
 import FrontierMath.OddPerfect
 import FrontierMath.LonelyRunner
+import FrontierMath.ErdosMoser
 
 -- Audit of WOWII Conjecture 84 Theorems (Graph Theory)
 #print axioms WowConjecture84.tree_ge_diam_add_one
@@ -203,3 +204,13 @@ import FrontierMath.LonelyRunner
 #print axioms LonelyRunner.lonely_runner_lacunary_factor_three
 #print axioms LonelyRunner.lonely_runner_universal_half_bound
 #print axioms LonelyRunner.lonely_runner_sharpness
+#print axioms ErdosMoser.erdos_moser_k1_unique
+#print axioms ErdosMoser.erdos_moser_k2_no_sol
+#print axioms ErdosMoser.erdos_moser_k3_no_sol
+#print axioms ErdosMoser.erdos_moser_odd_k_iff
+#print axioms ErdosMoser.erdos_moser_lower_bound_m
+#print axioms ErdosMoser.erdos_moser_upper_bound_poly
+#print axioms ErdosMoser.erdos_moser_mod_sixteen
+#print axioms ErdosMoser.erdos_moser_mod_nine
+#print axioms ErdosMoser.moser_prime_dvd_m_sub_one
+#print axioms ErdosMoser.moser_prime_dvd_m_add_one

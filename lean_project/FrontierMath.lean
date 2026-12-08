@@ -20,4 +20,5 @@ import FrontierMath.RyserLatinSquares
 import FrontierMath.LehmerTotient
 import FrontierMath.OddPerfect
 import FrontierMath.LonelyRunner
+import FrontierMath.ErdosMoser
 import FrontierMath.Audit
