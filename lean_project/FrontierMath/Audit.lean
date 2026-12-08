@@ -21,6 +21,7 @@ import FrontierMath.ErdosMoser
 import FrontierMath.BrocardProblem
 import FrontierMath.GracefulTrees
 import FrontierMath.SingmasterConjecture
+import FrontierMath.GrimmConjecture
 
 -- Audit of WOWII Conjecture 84 Theorems (Graph Theory)
 #print axioms WowConjecture84.tree_ge_diam_add_one
@@ -244,3 +245,14 @@ import FrontierMath.SingmasterConjecture
 #print axioms SingmasterConjecture.singmaster_log_upper_bound
 #print axioms SingmasterConjecture.lind_singmaster_identity
 #print axioms SingmasterConjecture.singmaster_infinitely_many_six
+
+-- Grimm's Conjecture (OPEN, 1969) — 9 theorems (total: 196)
+#print axioms GrimmConjecture.grimm_k1
+#print axioms GrimmConjecture.grimm_k2
+#print axioms GrimmConjecture.grimm_pow2_diff_two
+#print axioms GrimmConjecture.grimm_k3
+#print axioms GrimmConjecture.grimm_k4
+#print axioms GrimmConjecture.grimm_shared_prime_lt_k
+#print axioms GrimmConjecture.grimm_composite_prime_le_half
+#print axioms GrimmConjecture.grimm_distinct_primes_lower_bound
+#print axioms GrimmConjecture.grimm_hall_necessary
